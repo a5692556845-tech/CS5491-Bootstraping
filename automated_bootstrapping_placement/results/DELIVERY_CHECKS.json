@@ -1,0 +1,14 @@
+{
+  "optimal_instances": 45,
+  "required_instances": 30,
+  "optional_instances": 15,
+  "mip_gap_max": 0,
+  "tests_passed": 10,
+  "original_source_sha256": {
+    "dag_builder.py": "47a63fd1698da64731f8b9e77067f3ef7e0889534c4e7659bb7fc113ce97acee",
+    "dag_solver_example.py": "b1b40eb738bd86d5dc46c98535c4f00dc25a2af0a1558d541f962c234f53927e"
+  },
+  "original_sources_unchanged": true,
+  "pdf_pages_visually_reviewed": 10,
+  "markdown_links_checked": true
+}

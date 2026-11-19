@@ -1,0 +1,1687 @@
+{
+  "status": "optimal",
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "l_init": 5,
+  "l_max": 14,
+  "latency_ms": 45698.26640000002,
+  "lower_bound_ms": 45698.26639999999,
+  "mip_gap": 0.0,
+  "mip_nodes": 1,
+  "solve_seconds": 0.15364199999021366,
+  "variables": 209,
+  "constraints": 224,
+  "b1": 10,
+  "b2": 8,
+  "bootstraps": 18,
+  "depth": 62,
+  "budget": 249,
+  "utilization": 0.24899598393574296,
+  "nodes": [
+    [
+      "X_in_attn",
+      "Identity",
+      0,
+      "X"
+    ],
+    [
+      "Conj_back_X_attn",
+      "Conjugate back",
+      0,
+      "Conjugate back X"
+    ],
+    [
+      "X_div2_attn",
+      "Mul",
+      1,
+      "X = X / 2"
+    ],
+    [
+      "V_Wv_attn",
+      "PCMM1",
+      2,
+      "V = X · Wv"
+    ],
+    [
+      "Conj_V_attn",
+      "Conjugate",
+      0,
+      "Conjugate V"
+    ],
+    [
+      "Q_Wq_attn",
+      "PCMM1",
+      2,
+      "Q = X · Wq"
+    ],
+    [
+      "K_Wk_attn",
+      "PCMM1",
+      2,
+      "K = X · Wk"
+    ],
+    [
+      "QK_mul_attn",
+      "CCMM1",
+      4,
+      "QK = Q · Kᵀ / √d"
+    ],
+    [
+      "qk_div2_attn",
+      "Mul",
+      1,
+      "qk = QK / 2"
+    ],
+    [
+      "qk_affine_attn",
+      "Mul",
+      1,
+      "y = qk/2ᵏ & affine y"
+    ],
+    [
+      "exp_y_attn",
+      "PolyEval1",
+      5,
+      "y = Exp(y), deg=15"
+    ],
+    [
+      "mask_y_attn",
+      "Mul",
+      1,
+      "y = mask · y"
+    ],
+    [
+      "iter1_y_sq_attn",
+      "Mul",
+      1,
+      "Iter1: y²"
+    ],
+    [
+      "iter1_sum_s_attn",
+      "Sum",
+      0,
+      "Iter1: s = Σ(y²)"
+    ],
+    [
+      "iter1_affine_s_attn",
+      "Mul",
+      1,
+      "Iter1: affine s"
+    ],
+    [
+      "iter1_invsqrt_attn",
+      "PolyEval3",
+      8,
+      "λ = Invsqrt(s), deg=127"
+    ],
+    [
+      "iter1_ylam_attn",
+      "Mul",
+      1,
+      "Iter1: y · λ"
+    ],
+    [
+      "iter1_y_sq2_attn",
+      "Mul",
+      1,
+      "Iter1: y = (yλ)²"
+    ],
+    [
+      "iter2_y_sq_attn",
+      "Mul",
+      1,
+      "Iter2: y²"
+    ],
+    [
+      "iter2_sum_s_attn",
+      "Sum",
+      0,
+      "Iter2: s = Σ(y²)"
+    ],
+    [
+      "iter2_affine_s_attn",
+      "Mul",
+      1,
+      "Iter2: affine s"
+    ],
+    [
+      "iter2_invsqrt_attn",
+      "PolyEval2",
+      5,
+      "λ = Invsqrt(s), deg=15"
+    ],
+    [
+      "iter2_ylam_attn",
+      "Mul",
+      1,
+      "Iter2: y · λ"
+    ],
+    [
+      "iter2_y_sq2_attn",
+      "Mul",
+      1,
+      "Iter2: y = (yλ)²"
+    ],
+    [
+      "iter3_y_sq_attn",
+      "Mul",
+      1,
+      "Iter3: y²"
+    ],
+    [
+      "iter3_sum_s_attn",
+      "Sum",
+      0,
+      "Iter3: s = Σ(y²)"
+    ],
+    [
+      "iter3_affine_s_attn",
+      "Mul",
+      1,
+      "Iter3: affine s"
+    ],
+    [
+      "iter3_invsqrt_attn",
+      "PolyEval2",
+      5,
+      "λ = Invsqrt(s), deg=15"
+    ],
+    [
+      "iter3_ylam_attn",
+      "Mul",
+      1,
+      "Iter3: y · λ"
+    ],
+    [
+      "iter3_S_attn",
+      "Mul",
+      1,
+      "Iter3: S = (yλ)²"
+    ],
+    [
+      "conj_S_attn",
+      "Conjugate",
+      0,
+      "Conjugate S"
+    ],
+    [
+      "S_mask_attn",
+      "Mul",
+      1,
+      "S = mask · S"
+    ],
+    [
+      "conj_back_S_attn",
+      "Conjugate back",
+      0,
+      "Conjugate back S"
+    ],
+    [
+      "SV_mul_attn",
+      "CCMM2",
+      2,
+      "SV = S · V"
+    ],
+    [
+      "rotate_SV_attn",
+      "Rotate",
+      0,
+      "Rotate SV"
+    ],
+    [
+      "x_SV_Wo_attn",
+      "PCMM2",
+      2,
+      "x = SV · Wo"
+    ],
+    [
+      "x_mask_attn",
+      "Mul",
+      1,
+      "x = mask · x"
+    ],
+    [
+      "add_out_attn",
+      "Add",
+      0,
+      "x = x + X"
+    ],
+    [
+      "x_mask2_attn",
+      "Mul",
+      1,
+      "x = mask · x"
+    ],
+    [
+      "sum_mu_attn",
+      "Sum",
+      0,
+      "μ = Σ(x)"
+    ],
+    [
+      "mask_mu_attn",
+      "Mul",
+      1,
+      "μ = mask · μ"
+    ],
+    [
+      "div_768_attn",
+      "Mul",
+      1,
+      "μ = μ / 768"
+    ],
+    [
+      "add_z_attn",
+      "Add",
+      0,
+      "z = x − μ"
+    ],
+    [
+      "mul_z_sq_attn",
+      "Mul",
+      1,
+      "y = z²"
+    ],
+    [
+      "sum_y_attn",
+      "Sum",
+      0,
+      "s_y = Σ(y)"
+    ],
+    [
+      "mul_var_attn",
+      "Mul",
+      1,
+      "var = mask·s_y & affine var"
+    ],
+    [
+      "invsqrt_var_attn",
+      "PolyEval2",
+      5,
+      "λ = Invsqrt(var), deg=15"
+    ],
+    [
+      "mask_lam_attn",
+      "Mul",
+      1,
+      "λ = Mask(λ)"
+    ],
+    [
+      "mul_z_gamma_attn",
+      "Mul",
+      1,
+      "z = z · γ"
+    ],
+    [
+      "mul_X_out_attn",
+      "Mul",
+      1,
+      "X = z · λ"
+    ],
+    [
+      "X_out_attn",
+      "Identity",
+      0,
+      "X"
+    ],
+    [
+      "insert_000_Bootstrap1",
+      "Bootstrap1",
+      0,
+      "after X_in_attn: B1"
+    ],
+    [
+      "insert_001_Modswitch",
+      "Modswitch",
+      8,
+      "after X_in_attn: B1 / M(6)"
+    ],
+    [
+      "insert_002_Modswitch",
+      "Modswitch",
+      1,
+      "after X_in_attn: M(4)"
+    ],
+    [
+      "insert_003_Bootstrap2",
+      "Bootstrap2",
+      0,
+      "after QK_mul_attn: B2"
+    ],
+    [
+      "insert_004_Modswitch",
+      "Modswitch",
+      6,
+      "after QK_mul_attn: B2 / M(7)"
+    ],
+    [
+      "insert_005_Bootstrap2",
+      "Bootstrap2",
+      0,
+      "after exp_y_attn: B2"
+    ],
+    [
+      "insert_006_Modswitch",
+      "Modswitch",
+      1,
+      "after exp_y_attn: B2 / M(12)"
+    ],
+    [
+      "insert_007_Modswitch",
+      "Modswitch",
+      1,
+      "after mask_y_attn: M(10)"
+    ],
+    [
+      "insert_008_Bootstrap1",
+      "Bootstrap1",
+      0,
+      "after iter1_invsqrt_attn: B1"
+    ],
+    [
+      "insert_009_Modswitch",
+      "Modswitch",
+      3,
+      "after iter1_invsqrt_attn: B1 / M(11)"
+    ],
+    [
+      "insert_010_Modswitch",
+      "Modswitch",
+      2,
+      "after iter1_y_sq2_attn: M(7)"
+    ],
+    [
+      "insert_011_Bootstrap1",
+      "Bootstrap1",
+      0,
+      "after iter2_invsqrt_attn: B1"
+    ],
+    [
+      "insert_012_Modswitch",
+      "Modswitch",
+      5,
+      "after iter2_invsqrt_attn: B1 / M(9)"
+    ],
+    [
+      "insert_013_Modswitch",
+      "Modswitch",
+      2,
+      "after iter2_y_sq2_attn: M(5)"
+    ],
+    [
+      "insert_014_Bootstrap1",
+      "Bootstrap1",
+      0,
+      "after iter3_invsqrt_attn: B1"
+    ],
+    [
+      "insert_015_Modswitch",
+      "Modswitch",
+      9,
+      "after iter3_invsqrt_attn: B1 / M(5)"
+    ],
+    [
+      "insert_016_Bootstrap1",
+      "Bootstrap1",
+      0,
+      "after SV_mul_attn: B1"
+    ],
+    [
+      "insert_017_Modswitch",
+      "Modswitch",
+      6,
+      "after SV_mul_attn: B1 / M(8)"
+    ],
+    [
+      "insert_018_Modswitch",
+      "Modswitch",
+      2,
+      "after x_mask2_attn: M(2)"
+    ],
+    [
+      "insert_019_Bootstrap1",
+      "Bootstrap1",
+      0,
+      "after mul_var_attn: B1"
+    ],
+    [
+      "insert_020_Modswitch",
+      "Modswitch",
+      7,
+      "after mul_var_attn: B1 / M(7)"
+    ]
+  ],
+  "edges": [
+    [
+      "X_in_attn",
+      "insert_000_Bootstrap1",
+      4
+    ],
+    [
+      "insert_000_Bootstrap1",
+      "insert_001_Modswitch",
+      4
+    ],
+    [
+      "insert_001_Modswitch",
+      "Conj_back_X_attn",
+      4
+    ],
+    [
+      "X_in_attn",
+      "insert_002_Modswitch",
+      4
+    ],
+    [
+      "insert_002_Modswitch",
+      "V_Wv_attn",
+      4
+    ],
+    [
+      "insert_001_Modswitch",
+      "Q_Wq_attn",
+      4
+    ],
+    [
+      "insert_001_Modswitch",
+      "K_Wk_attn",
+      4
+    ],
+    [
+      "Conj_back_X_attn",
+      "X_div2_attn",
+      8
+    ],
+    [
+      "V_Wv_attn",
+      "Conj_V_attn",
+      4
+    ],
+    [
+      "Q_Wq_attn",
+      "QK_mul_attn",
+      4
+    ],
+    [
+      "K_Wk_attn",
+      "QK_mul_attn",
+      4
+    ],
+    [
+      "Conj_V_attn",
+      "SV_mul_attn",
+      2
+    ],
+    [
+      "QK_mul_attn",
+      "insert_003_Bootstrap2",
+      8
+    ],
+    [
+      "insert_003_Bootstrap2",
+      "insert_004_Modswitch",
+      8
+    ],
+    [
+      "insert_004_Modswitch",
+      "qk_div2_attn",
+      8
+    ],
+    [
+      "qk_div2_attn",
+      "qk_affine_attn",
+      8
+    ],
+    [
+      "qk_affine_attn",
+      "exp_y_attn",
+      8
+    ],
+    [
+      "exp_y_attn",
+      "insert_005_Bootstrap2",
+      8
+    ],
+    [
+      "insert_005_Bootstrap2",
+      "insert_006_Modswitch",
+      8
+    ],
+    [
+      "insert_006_Modswitch",
+      "mask_y_attn",
+      8
+    ],
+    [
+      "mask_y_attn",
+      "insert_007_Modswitch",
+      8
+    ],
+    [
+      "insert_007_Modswitch",
+      "iter1_y_sq_attn",
+      8
+    ],
+    [
+      "mask_y_attn",
+      "iter1_ylam_attn",
+      8
+    ],
+    [
+      "iter1_y_sq_attn",
+      "iter1_sum_s_attn",
+      8
+    ],
+    [
+      "iter1_sum_s_attn",
+      "iter1_affine_s_attn",
+      1
+    ],
+    [
+      "iter1_affine_s_attn",
+      "iter1_invsqrt_attn",
+      1
+    ],
+    [
+      "iter1_invsqrt_attn",
+      "insert_008_Bootstrap1",
+      1
+    ],
+    [
+      "insert_008_Bootstrap1",
+      "insert_009_Modswitch",
+      1
+    ],
+    [
+      "insert_009_Modswitch",
+      "iter1_ylam_attn",
+      1
+    ],
+    [
+      "iter1_ylam_attn",
+      "iter1_y_sq2_attn",
+      8
+    ],
+    [
+      "iter1_y_sq2_attn",
+      "insert_010_Modswitch",
+      8
+    ],
+    [
+      "insert_010_Modswitch",
+      "iter2_y_sq_attn",
+      8
+    ],
+    [
+      "iter1_y_sq2_attn",
+      "iter2_ylam_attn",
+      8
+    ],
+    [
+      "iter2_y_sq_attn",
+      "iter2_sum_s_attn",
+      8
+    ],
+    [
+      "iter2_sum_s_attn",
+      "iter2_affine_s_attn",
+      1
+    ],
+    [
+      "iter2_affine_s_attn",
+      "iter2_invsqrt_attn",
+      1
+    ],
+    [
+      "iter2_invsqrt_attn",
+      "insert_011_Bootstrap1",
+      1
+    ],
+    [
+      "insert_011_Bootstrap1",
+      "insert_012_Modswitch",
+      1
+    ],
+    [
+      "insert_012_Modswitch",
+      "iter2_ylam_attn",
+      1
+    ],
+    [
+      "iter2_ylam_attn",
+      "iter2_y_sq2_attn",
+      8
+    ],
+    [
+      "iter2_y_sq2_attn",
+      "iter3_y_sq_attn",
+      8
+    ],
+    [
+      "iter2_y_sq2_attn",
+      "insert_013_Modswitch",
+      8
+    ],
+    [
+      "insert_013_Modswitch",
+      "iter3_ylam_attn",
+      8
+    ],
+    [
+      "iter3_y_sq_attn",
+      "iter3_sum_s_attn",
+      8
+    ],
+    [
+      "iter3_sum_s_attn",
+      "iter3_affine_s_attn",
+      1
+    ],
+    [
+      "iter3_affine_s_attn",
+      "iter3_invsqrt_attn",
+      1
+    ],
+    [
+      "iter3_invsqrt_attn",
+      "insert_014_Bootstrap1",
+      1
+    ],
+    [
+      "insert_014_Bootstrap1",
+      "insert_015_Modswitch",
+      1
+    ],
+    [
+      "insert_015_Modswitch",
+      "iter3_ylam_attn",
+      1
+    ],
+    [
+      "iter3_ylam_attn",
+      "iter3_S_attn",
+      8
+    ],
+    [
+      "iter3_S_attn",
+      "conj_S_attn",
+      8
+    ],
+    [
+      "conj_S_attn",
+      "S_mask_attn",
+      4
+    ],
+    [
+      "S_mask_attn",
+      "conj_back_S_attn",
+      64
+    ],
+    [
+      "conj_back_S_attn",
+      "SV_mul_attn",
+      128
+    ],
+    [
+      "SV_mul_attn",
+      "insert_016_Bootstrap1",
+      2
+    ],
+    [
+      "insert_016_Bootstrap1",
+      "insert_017_Modswitch",
+      2
+    ],
+    [
+      "insert_017_Modswitch",
+      "rotate_SV_attn",
+      2
+    ],
+    [
+      "rotate_SV_attn",
+      "x_SV_Wo_attn",
+      32
+    ],
+    [
+      "x_SV_Wo_attn",
+      "x_mask_attn",
+      8
+    ],
+    [
+      "x_mask_attn",
+      "add_out_attn",
+      8
+    ],
+    [
+      "X_div2_attn",
+      "add_out_attn",
+      8
+    ],
+    [
+      "add_out_attn",
+      "x_mask2_attn",
+      8
+    ],
+    [
+      "x_mask2_attn",
+      "sum_mu_attn",
+      8
+    ],
+    [
+      "x_mask2_attn",
+      "insert_018_Modswitch",
+      8
+    ],
+    [
+      "insert_018_Modswitch",
+      "add_z_attn",
+      8
+    ],
+    [
+      "sum_mu_attn",
+      "mask_mu_attn",
+      1
+    ],
+    [
+      "mask_mu_attn",
+      "div_768_attn",
+      1
+    ],
+    [
+      "div_768_attn",
+      "add_z_attn",
+      1
+    ],
+    [
+      "add_z_attn",
+      "mul_z_sq_attn",
+      8
+    ],
+    [
+      "add_z_attn",
+      "mul_z_gamma_attn",
+      8
+    ],
+    [
+      "mul_z_sq_attn",
+      "sum_y_attn",
+      8
+    ],
+    [
+      "sum_y_attn",
+      "mul_var_attn",
+      1
+    ],
+    [
+      "mul_var_attn",
+      "insert_019_Bootstrap1",
+      1
+    ],
+    [
+      "insert_019_Bootstrap1",
+      "insert_020_Modswitch",
+      1
+    ],
+    [
+      "insert_020_Modswitch",
+      "invsqrt_var_attn",
+      1
+    ],
+    [
+      "invsqrt_var_attn",
+      "mask_lam_attn",
+      1
+    ],
+    [
+      "mask_lam_attn",
+      "mul_X_out_attn",
+      1
+    ],
+    [
+      "mul_z_gamma_attn",
+      "mul_X_out_attn",
+      8
+    ],
+    [
+      "mul_X_out_attn",
+      "X_out_attn",
+      8
+    ]
+  ],
+  "chains": [
+    {
+      "from": "X_in_attn",
+      "to": "Conj_back_X_attn",
+      "ct": 4,
+      "chain": [
+        "B1",
+        "M(6)"
+      ],
+      "inserted_nodes": [
+        "insert_000_Bootstrap1",
+        "insert_001_Modswitch"
+      ],
+      "delivered_level": 6
+    },
+    {
+      "from": "X_in_attn",
+      "to": "V_Wv_attn",
+      "ct": 4,
+      "chain": [
+        "M(4)"
+      ],
+      "inserted_nodes": [
+        "insert_002_Modswitch"
+      ],
+      "delivered_level": 4
+    },
+    {
+      "from": "X_in_attn",
+      "to": "Q_Wq_attn",
+      "ct": 4,
+      "chain": [
+        "B1",
+        "M(6)"
+      ],
+      "inserted_nodes": [
+        "insert_000_Bootstrap1",
+        "insert_001_Modswitch"
+      ],
+      "delivered_level": 6
+    },
+    {
+      "from": "X_in_attn",
+      "to": "K_Wk_attn",
+      "ct": 4,
+      "chain": [
+        "B1",
+        "M(6)"
+      ],
+      "inserted_nodes": [
+        "insert_000_Bootstrap1",
+        "insert_001_Modswitch"
+      ],
+      "delivered_level": 6
+    },
+    {
+      "from": "Conj_back_X_attn",
+      "to": "X_div2_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 6
+    },
+    {
+      "from": "V_Wv_attn",
+      "to": "Conj_V_attn",
+      "ct": 4,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 2
+    },
+    {
+      "from": "Q_Wq_attn",
+      "to": "QK_mul_attn",
+      "ct": 4,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 4
+    },
+    {
+      "from": "K_Wk_attn",
+      "to": "QK_mul_attn",
+      "ct": 4,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 4
+    },
+    {
+      "from": "Conj_V_attn",
+      "to": "SV_mul_attn",
+      "ct": 2,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 2
+    },
+    {
+      "from": "QK_mul_attn",
+      "to": "qk_div2_attn",
+      "ct": 8,
+      "chain": [
+        "B2",
+        "M(7)"
+      ],
+      "inserted_nodes": [
+        "insert_003_Bootstrap2",
+        "insert_004_Modswitch"
+      ],
+      "delivered_level": 7
+    },
+    {
+      "from": "qk_div2_attn",
+      "to": "qk_affine_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 6
+    },
+    {
+      "from": "qk_affine_attn",
+      "to": "exp_y_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 5
+    },
+    {
+      "from": "exp_y_attn",
+      "to": "mask_y_attn",
+      "ct": 8,
+      "chain": [
+        "B2",
+        "M(12)"
+      ],
+      "inserted_nodes": [
+        "insert_005_Bootstrap2",
+        "insert_006_Modswitch"
+      ],
+      "delivered_level": 12
+    },
+    {
+      "from": "mask_y_attn",
+      "to": "iter1_y_sq_attn",
+      "ct": 8,
+      "chain": [
+        "M(10)"
+      ],
+      "inserted_nodes": [
+        "insert_007_Modswitch"
+      ],
+      "delivered_level": 10
+    },
+    {
+      "from": "mask_y_attn",
+      "to": "iter1_ylam_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 11
+    },
+    {
+      "from": "iter1_y_sq_attn",
+      "to": "iter1_sum_s_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 9
+    },
+    {
+      "from": "iter1_sum_s_attn",
+      "to": "iter1_affine_s_attn",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 9
+    },
+    {
+      "from": "iter1_affine_s_attn",
+      "to": "iter1_invsqrt_attn",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 8
+    },
+    {
+      "from": "iter1_invsqrt_attn",
+      "to": "iter1_ylam_attn",
+      "ct": 1,
+      "chain": [
+        "B1",
+        "M(11)"
+      ],
+      "inserted_nodes": [
+        "insert_008_Bootstrap1",
+        "insert_009_Modswitch"
+      ],
+      "delivered_level": 11
+    },
+    {
+      "from": "iter1_ylam_attn",
+      "to": "iter1_y_sq2_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 10
+    },
+    {
+      "from": "iter1_y_sq2_attn",
+      "to": "iter2_y_sq_attn",
+      "ct": 8,
+      "chain": [
+        "M(7)"
+      ],
+      "inserted_nodes": [
+        "insert_010_Modswitch"
+      ],
+      "delivered_level": 7
+    },
+    {
+      "from": "iter1_y_sq2_attn",
+      "to": "iter2_ylam_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 9
+    },
+    {
+      "from": "iter2_y_sq_attn",
+      "to": "iter2_sum_s_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 6
+    },
+    {
+      "from": "iter2_sum_s_attn",
+      "to": "iter2_affine_s_attn",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 6
+    },
+    {
+      "from": "iter2_affine_s_attn",
+      "to": "iter2_invsqrt_attn",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 5
+    },
+    {
+      "from": "iter2_invsqrt_attn",
+      "to": "iter2_ylam_attn",
+      "ct": 1,
+      "chain": [
+        "B1",
+        "M(9)"
+      ],
+      "inserted_nodes": [
+        "insert_011_Bootstrap1",
+        "insert_012_Modswitch"
+      ],
+      "delivered_level": 9
+    },
+    {
+      "from": "iter2_ylam_attn",
+      "to": "iter2_y_sq2_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 8
+    },
+    {
+      "from": "iter2_y_sq2_attn",
+      "to": "iter3_y_sq_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 7
+    },
+    {
+      "from": "iter2_y_sq2_attn",
+      "to": "iter3_ylam_attn",
+      "ct": 8,
+      "chain": [
+        "M(5)"
+      ],
+      "inserted_nodes": [
+        "insert_013_Modswitch"
+      ],
+      "delivered_level": 5
+    },
+    {
+      "from": "iter3_y_sq_attn",
+      "to": "iter3_sum_s_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 6
+    },
+    {
+      "from": "iter3_sum_s_attn",
+      "to": "iter3_affine_s_attn",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 6
+    },
+    {
+      "from": "iter3_affine_s_attn",
+      "to": "iter3_invsqrt_attn",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 5
+    },
+    {
+      "from": "iter3_invsqrt_attn",
+      "to": "iter3_ylam_attn",
+      "ct": 1,
+      "chain": [
+        "B1",
+        "M(5)"
+      ],
+      "inserted_nodes": [
+        "insert_014_Bootstrap1",
+        "insert_015_Modswitch"
+      ],
+      "delivered_level": 5
+    },
+    {
+      "from": "iter3_ylam_attn",
+      "to": "iter3_S_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 4
+    },
+    {
+      "from": "iter3_S_attn",
+      "to": "conj_S_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 3
+    },
+    {
+      "from": "conj_S_attn",
+      "to": "S_mask_attn",
+      "ct": 4,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 3
+    },
+    {
+      "from": "S_mask_attn",
+      "to": "conj_back_S_attn",
+      "ct": 64,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 2
+    },
+    {
+      "from": "conj_back_S_attn",
+      "to": "SV_mul_attn",
+      "ct": 128,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 2
+    },
+    {
+      "from": "SV_mul_attn",
+      "to": "rotate_SV_attn",
+      "ct": 2,
+      "chain": [
+        "B1",
+        "M(8)"
+      ],
+      "inserted_nodes": [
+        "insert_016_Bootstrap1",
+        "insert_017_Modswitch"
+      ],
+      "delivered_level": 8
+    },
+    {
+      "from": "rotate_SV_attn",
+      "to": "x_SV_Wo_attn",
+      "ct": 32,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 8
+    },
+    {
+      "from": "x_SV_Wo_attn",
+      "to": "x_mask_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 6
+    },
+    {
+      "from": "x_mask_attn",
+      "to": "add_out_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 5
+    },
+    {
+      "from": "X_div2_attn",
+      "to": "add_out_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 5
+    },
+    {
+      "from": "add_out_attn",
+      "to": "x_mask2_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 5
+    },
+    {
+      "from": "x_mask2_attn",
+      "to": "sum_mu_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 4
+    },
+    {
+      "from": "x_mask2_attn",
+      "to": "add_z_attn",
+      "ct": 8,
+      "chain": [
+        "M(2)"
+      ],
+      "inserted_nodes": [
+        "insert_018_Modswitch"
+      ],
+      "delivered_level": 2
+    },
+    {
+      "from": "sum_mu_attn",
+      "to": "mask_mu_attn",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 4
+    },
+    {
+      "from": "mask_mu_attn",
+      "to": "div_768_attn",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 3
+    },
+    {
+      "from": "div_768_attn",
+      "to": "add_z_attn",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 2
+    },
+    {
+      "from": "add_z_attn",
+      "to": "mul_z_sq_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 2
+    },
+    {
+      "from": "add_z_attn",
+      "to": "mul_z_gamma_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 2
+    },
+    {
+      "from": "mul_z_sq_attn",
+      "to": "sum_y_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 1
+    },
+    {
+      "from": "sum_y_attn",
+      "to": "mul_var_attn",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 1
+    },
+    {
+      "from": "mul_var_attn",
+      "to": "invsqrt_var_attn",
+      "ct": 1,
+      "chain": [
+        "B1",
+        "M(7)"
+      ],
+      "inserted_nodes": [
+        "insert_019_Bootstrap1",
+        "insert_020_Modswitch"
+      ],
+      "delivered_level": 7
+    },
+    {
+      "from": "invsqrt_var_attn",
+      "to": "mask_lam_attn",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 2
+    },
+    {
+      "from": "mask_lam_attn",
+      "to": "mul_X_out_attn",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 1
+    },
+    {
+      "from": "mul_z_gamma_attn",
+      "to": "mul_X_out_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 1
+    },
+    {
+      "from": "mul_X_out_attn",
+      "to": "X_out_attn",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 0
+    }
+  ],
+  "levels": {
+    "X_in_attn": {
+      "in": 5,
+      "out": 5
+    },
+    "Conj_back_X_attn": {
+      "in": 6,
+      "out": 6
+    },
+    "X_div2_attn": {
+      "in": 6,
+      "out": 5
+    },
+    "V_Wv_attn": {
+      "in": 4,
+      "out": 2
+    },
+    "Conj_V_attn": {
+      "in": 2,
+      "out": 2
+    },
+    "Q_Wq_attn": {
+      "in": 6,
+      "out": 4
+    },
+    "K_Wk_attn": {
+      "in": 6,
+      "out": 4
+    },
+    "QK_mul_attn": {
+      "in": 4,
+      "out": 0
+    },
+    "qk_div2_attn": {
+      "in": 7,
+      "out": 6
+    },
+    "qk_affine_attn": {
+      "in": 6,
+      "out": 5
+    },
+    "exp_y_attn": {
+      "in": 5,
+      "out": 0
+    },
+    "mask_y_attn": {
+      "in": 12,
+      "out": 11
+    },
+    "iter1_y_sq_attn": {
+      "in": 10,
+      "out": 9
+    },
+    "iter1_sum_s_attn": {
+      "in": 9,
+      "out": 9
+    },
+    "iter1_affine_s_attn": {
+      "in": 9,
+      "out": 8
+    },
+    "iter1_invsqrt_attn": {
+      "in": 8,
+      "out": 0
+    },
+    "iter1_ylam_attn": {
+      "in": 11,
+      "out": 10
+    },
+    "iter1_y_sq2_attn": {
+      "in": 10,
+      "out": 9
+    },
+    "iter2_y_sq_attn": {
+      "in": 7,
+      "out": 6
+    },
+    "iter2_sum_s_attn": {
+      "in": 6,
+      "out": 6
+    },
+    "iter2_affine_s_attn": {
+      "in": 6,
+      "out": 5
+    },
+    "iter2_invsqrt_attn": {
+      "in": 5,
+      "out": 0
+    },
+    "iter2_ylam_attn": {
+      "in": 9,
+      "out": 8
+    },
+    "iter2_y_sq2_attn": {
+      "in": 8,
+      "out": 7
+    },
+    "iter3_y_sq_attn": {
+      "in": 7,
+      "out": 6
+    },
+    "iter3_sum_s_attn": {
+      "in": 6,
+      "out": 6
+    },
+    "iter3_affine_s_attn": {
+      "in": 6,
+      "out": 5
+    },
+    "iter3_invsqrt_attn": {
+      "in": 5,
+      "out": 0
+    },
+    "iter3_ylam_attn": {
+      "in": 5,
+      "out": 4
+    },
+    "iter3_S_attn": {
+      "in": 4,
+      "out": 3
+    },
+    "conj_S_attn": {
+      "in": 3,
+      "out": 3
+    },
+    "S_mask_attn": {
+      "in": 3,
+      "out": 2
+    },
+    "conj_back_S_attn": {
+      "in": 2,
+      "out": 2
+    },
+    "SV_mul_attn": {
+      "in": 2,
+      "out": 0
+    },
+    "rotate_SV_attn": {
+      "in": 8,
+      "out": 8
+    },
+    "x_SV_Wo_attn": {
+      "in": 8,
+      "out": 6
+    },
+    "x_mask_attn": {
+      "in": 6,
+      "out": 5
+    },
+    "add_out_attn": {
+      "in": 5,
+      "out": 5
+    },
+    "x_mask2_attn": {
+      "in": 5,
+      "out": 4
+    },
+    "sum_mu_attn": {
+      "in": 4,
+      "out": 4
+    },
+    "mask_mu_attn": {
+      "in": 4,
+      "out": 3
+    },
+    "div_768_attn": {
+      "in": 3,
+      "out": 2
+    },
+    "add_z_attn": {
+      "in": 2,
+      "out": 2
+    },
+    "mul_z_sq_attn": {
+      "in": 2,
+      "out": 1
+    },
+    "sum_y_attn": {
+      "in": 1,
+      "out": 1
+    },
+    "mul_var_attn": {
+      "in": 1,
+      "out": 0
+    },
+    "invsqrt_var_attn": {
+      "in": 7,
+      "out": 2
+    },
+    "mask_lam_attn": {
+      "in": 2,
+      "out": 1
+    },
+    "mul_z_gamma_attn": {
+      "in": 2,
+      "out": 1
+    },
+    "mul_X_out_attn": {
+      "in": 1,
+      "out": 0
+    },
+    "X_out_attn": {
+      "in": 0,
+      "out": 0
+    },
+    "insert_000_Bootstrap1": {
+      "in": 5,
+      "out": 14
+    },
+    "insert_001_Modswitch": {
+      "in": 14,
+      "out": 6
+    },
+    "insert_002_Modswitch": {
+      "in": 5,
+      "out": 4
+    },
+    "insert_003_Bootstrap2": {
+      "in": 0,
+      "out": 13
+    },
+    "insert_004_Modswitch": {
+      "in": 13,
+      "out": 7
+    },
+    "insert_005_Bootstrap2": {
+      "in": 0,
+      "out": 13
+    },
+    "insert_006_Modswitch": {
+      "in": 13,
+      "out": 12
+    },
+    "insert_007_Modswitch": {
+      "in": 11,
+      "out": 10
+    },
+    "insert_008_Bootstrap1": {
+      "in": 0,
+      "out": 14
+    },
+    "insert_009_Modswitch": {
+      "in": 14,
+      "out": 11
+    },
+    "insert_010_Modswitch": {
+      "in": 9,
+      "out": 7
+    },
+    "insert_011_Bootstrap1": {
+      "in": 0,
+      "out": 14
+    },
+    "insert_012_Modswitch": {
+      "in": 14,
+      "out": 9
+    },
+    "insert_013_Modswitch": {
+      "in": 7,
+      "out": 5
+    },
+    "insert_014_Bootstrap1": {
+      "in": 0,
+      "out": 14
+    },
+    "insert_015_Modswitch": {
+      "in": 14,
+      "out": 5
+    },
+    "insert_016_Bootstrap1": {
+      "in": 0,
+      "out": 14
+    },
+    "insert_017_Modswitch": {
+      "in": 14,
+      "out": 8
+    },
+    "insert_018_Modswitch": {
+      "in": 4,
+      "out": 2
+    },
+    "insert_019_Bootstrap1": {
+      "in": 0,
+      "out": 14
+    },
+    "insert_020_Modswitch": {
+      "in": 14,
+      "out": 7
+    }
+  },
+  "block": "attn"
+}
