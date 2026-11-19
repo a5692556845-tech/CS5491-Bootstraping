@@ -6,7 +6,7 @@ CS5491 project milestone, 22 November 2026.
 
 An exact MILP places shared Bootstrap1, Bootstrap2 and free Modswitch operators in the supplied Transformer DAGs. It minimizes the assignment's estimated total latency, reconstructs an actual inserted DAG, and checks it using the unmodified reference scorer. The implementation follows our [project proposal](docs/Project_Proposal.pdf).
 
-Read the [milestone report (PDF)](REPORT.pdf), [editable report](REPORT.md), [proposal alignment](docs/PROPOSAL_ALIGNMENT_ZH.md), or [中文：为什么延迟只有一次骤减](docs/LATENCY_ANALYSIS_ZH.md).
+Read the [milestone report (PDF)](REPORT.pdf), [editable report](REPORT.md), [proposal alignment](docs/PROPOSAL_ALIGNMENT_ZH.md)(docs/LATENCY_ANALYSIS_ZH.md).
 
 ![Estimated latency over all integer inputs](figures/latency_comparison.png)
 
