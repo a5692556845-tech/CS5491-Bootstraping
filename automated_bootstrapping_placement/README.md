@@ -84,6 +84,4 @@ The required proposal experiments are complete: MLP and Attention, input levels 
 
 The model assumes free downward switching, positive constant Bootstrap costs, affine ordinary operator costs, consistent fan-out ciphertext counts, and zero-cost Identity source boundaries. B2 is allowed only for 8 or 16 ciphertexts and restores level 13; B1 restores 14. Original outputs have no extra required final level. Sharing is charged once per producer/prefix, while raw and refreshed routes may coexist. Model changes require corresponding solver and validation changes.
 
-## Milestone submission
 
-The supplied assignment screenshot gives **22 November 2026, 11:59 pm** as the milestone deadline and describes a report draft plus supporting code as example materials. It grades pass/fail. The screenshot does not show the course timezone or the linked Course Project page's code submission rules. The later availability closing date is not the deadline. This repository provides the report and reproducible code for that milestone; consult the course page for the final upload location and format.
