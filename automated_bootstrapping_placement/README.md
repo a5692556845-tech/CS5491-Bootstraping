@@ -1,62 +1,89 @@
-# Automated Bootstrapping Placement
+# Automated Bootstrapping Placement for Encrypted Inference
 
-本项目完成给定 Transformer MLP 和 Attention 的自动 Bootstrap / Modswitch 放置，并包含可选的联合图优化。两个原始 Python 文件保持不变，新增 MILP 求解器、独立验证和报告生成代码。
+CS5491 project milestone, 22 November 2026.
 
-## 开始运行
+**Jinhong HUANG (72655957); Haoran CHEN (72655797); Qi ZHANG (72655379)**
 
-Python 3.11 或更高版本，在当前目录执行：
+An exact MILP places shared Bootstrap1, Bootstrap2 and free Modswitch operators in the supplied Transformer DAGs. It minimizes the assignment's estimated total latency, reconstructs an actual inserted DAG, and checks it using the unmodified reference scorer. The implementation follows our [project proposal](docs/Project_Proposal.pdf).
+
+Read the [milestone report (PDF)](REPORT.pdf), [editable report](REPORT.md), [proposal alignment](docs/PROPOSAL_ALIGNMENT_ZH.md), or [中文：为什么延迟只有一次骤减](docs/LATENCY_ANALYSIS_ZH.md).
+
+![Estimated latency over all integer inputs](figures/latency_comparison.png)
+
+## Results
+
+| Block | Input levels | Optimal estimated latency (ms) | Reduction from baseline |
+|---|---|---:|---:|
+| MLP | 0–13 | 26,069.9524 | 7.32–7.33% |
+| MLP | 14 | 21,911.5924 | 22.11% |
+| Attention | 0–5 | 45,698.2664 | 14.68% |
+| Attention | 6–14 | 41,537.6664 | 22.44% |
+| Connected (optional) | 0–5 | 71,768.2188 | 12.14% |
+| Connected (optional) | 6–14 | 67,607.6188 | 17.24% |
+
+All 45 compact-model solves report optimal status and gap zero, and beat the corresponding reference placement. A second, tabulated-level MILP independently checks these objective values. Both models use SciPy/HiGHS. These are model estimates; real encrypted inference and hardware latency were not measured.
+
+The plateaus are expected under free Modswitch and constant refresh costs. At input 14, MLP saves four B1 ciphertext refreshes but spends 2.24 ms more on Conjugate: its net drop is **4158.36 ms**. At input 6, Attention and the connected graph each save four B1 refreshes: **4160.60 ms**. B1/B2 counts denote ciphertext/pair refreshes, rather than inserted DAG node counts. Full accounting is in [the audit](results/audit/).
+
+## Run
+
+Use Python 3.11 or later, from the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
-python solver.py
-python solver.py --block combined
 python -m unittest discover -s tests -v
-python make_report.py
 ```
 
-默认分别求解 0..14 的输入等级，结果写到 `results/`。单个实例示例：
+Saved results are included; no external dataset or solver license is required. To recompute the compact model:
+
+```bash
+python solver.py
+python solver.py --block combined
+```
+
+The first command solves the 30 required MLP/Attention instances; the second solves the optional 15 connected instances. A single instance without overwriting the included results:
 
 ```bash
 python solver.py --block mlp --levels 14 --output scratch_results
-python solver.py --block attn --levels 0 6 14 --time-limit 60 --output scratch_results
+python solver.py --block attn --levels 0 6 14 --time-limit 120 --output scratch_results
 ```
 
-每实例默认限时 120 秒。只有求解器证明最优时状态才为 `optimal`；限时返回方案标为 `feasible`。不能把后者当作最优解。
+Each instance has a 120-second default limit. A feasible incumbent after a limit is labeled `feasible`, not `optimal`. The delivered results were obtained with Python 3.14.7, NumPy 2.5.3, SciPy 1.18.1 and Matplotlib 3.11.2; exact library versions are in `requirements-tested.txt` and experiment manifests. `requirements.txt` supports compatible versions on other Python platforms. Runtime and tied placements may differ; compare feasibility, objective and bounds.
 
-## 已完成结果
+## Audit and regenerate artifacts
 
-| 图 | 输入等级 | 最优估计延迟(ms) | 相对基线降低 |
-|---|---|---:|---:|
-| MLP | 0..13 | 26,069.9524 | 7.32%..7.33% |
-| MLP | 14 | 21,911.5924 | 22.11% |
-| Attention | 0..5 | 45,698.2664 | 14.68% |
-| Attention | 6..14 | 41,537.6664 | 22.44% |
-| 联合图（可选） | 0..5 | 71,768.2188 | 12.14% |
-| 联合图（可选） | 6..14 | 67,607.6188 | 17.24% |
+```bash
+python audit_results.py
+python audit_results.py --independent
+python make_report.py
+python -m pip install -r requirements-report.txt
+python build_report.py
+```
 
-全部 45 个实例的求解器 gap=0，且均严格优于对应输入等级下的基线。延迟为题目模型的估计值；没有运行真实同态加密引擎。
+The basic audit rechecks all saved DAGs and creates per-node/per-component costs. `--independent` also solves all 45 cases with a larger discrete-level model; it can take several minutes. `make_report.py` regenerates plots, full placed DAG figures and `PLACEMENTS.md`. `build_report.py` regenerates the proposal-aligned PDF and Markdown from the included results and audit records; it does not solve optimization problems. It uses system Times fonts on Windows, with ReportLab's bundled Vera fonts as a portable fallback.
 
-## 交付内容
+## Repository contents
 
-- `solver.py`：输入验证、MILP、共享前缀图重建、参考评分、CLI。
-- `tests/test_solver.py`：基线、CNN、小图六链穷举、共享、边界和保存结果验证。
-- `REPORT.md`：完整中文报告（建模、无损化简证明、45 行结果、图和局限）。
-- `REPORT.pdf`：便读版报告及完整放置图附录。
-- `PROPOSAL.md` / `MILESTONE.md`：提案和阶段总结材料。
-- `PLACEMENTS.md`：全部 45 个放置方案的逐边链与逐节点等级。
-- `results/summary.csv` / `summary_combined.csv`：必做/联合结果。
-- `results/baselines.csv`：全部基线复现。
-- `results/*_Lxx.json`：每实例的实际插入 DAG、逐边链、节点等级及最优性证书。
-- `results/*_nodes.csv` / `*_edges.csv` / `operator_costs.csv`：题目图和代价表。
-- `results/manifest_*.json` / `validation.txt`：环境、源码哈希和测试记录。
-- `figures/`：延迟曲线和两块各两个输入等级的完整 SVG/PNG 放置图。
+| File or directory | Purpose |
+|---|---|
+| `dag_builder.py`, `dag_solver_example.py` | Unchanged course-provided graphs, scorer and CNN exhaustive reference |
+| `solver.py` | Compact exact MILP, shared-prefix reconstruction, independent structural validation, CLI |
+| `audit_results.py` | Cost decomposition and separate discrete-level MILP formulation |
+| `tests/` | CNN/baseline regressions, exhaustive tiny DAGs, shared routes and saved-result checks |
+| `results/summary.csv`, `summary_combined.csv` | Every proposed metric for 30 required and 15 optional instances |
+| `results/*_Lxx.json` | Actual inserted DAG, edge chains, node levels, objective, bound and solver gap |
+| `results/audit/` | All-input formulation cross-check, node costs, discontinuities and hashes |
+| `results/baselines.csv`, `manifest_*.json`, `validation.txt` | Reference comparisons, original source hashes and test record |
+| `figures/` | Annotated integer-input plot and complete MLP/Attention placements (PNG/SVG) |
+| `PLACEMENTS.md` | Human-readable chains and node levels for all 45 instances |
+| `REPORT.pdf`, `REPORT.md`, `docs/` | Current report, original team proposal, scope alignment and latency explanation |
 
-`make_report.py` 会读取全部结果并重新生成图、Markdown 报告和数据附录。PDF 为可选文档步骤：`python -m pip install reportlab`，然后 `python build_pdf_report.py`。Windows 自动使用系统宋体；其他平台使用 ReportLab 的标准中文 CID 字体。
+## Scope
 
-## 模型适用范围
+The required proposal experiments are complete: MLP and Attention, input levels 0–14, maximum level 14, official baselines, CNN validation, latency/Bootstrap count/depth/budget/utilization. The optional connected graph is included. A greedy comparator remains optional and was not implemented. MILP and CP-SAT were alternative exact methods; DP/beam search were fallback plans, unnecessary for these instances.
 
-L_max 固定为 14；B2 仅可作用于 8 或 16 个密文。免费 Modswitch、常数 Bootstrap 代价和普通算子的仿射代价是建模前提。共享 Bootstrap 在生产者级别计费，边级变量只决定读取原始输出还是共享刷新输出。允许同一生产者的不同后继分别读这两条路径。
+The model assumes free downward switching, positive constant Bootstrap costs, affine ordinary operator costs, consistent fan-out ciphertext counts, and zero-cost Identity source boundaries. B2 is allowed only for 8 or 16 ciphertexts and restores level 13; B1 restores 14. Original outputs have no extra required final level. Sharing is charged once per producer/prefix, while raw and refreshed routes may coexist. Model changes require corresponding solver and validation changes.
 
-原始输入节点为零代价 Identity，可以在其输出放置输入边上的算子。输出等级没有额外约束。使用原始评分器对每个重建图再次计分。若更改代价模型或 B2 资格，需要同步修改建模和验证。
+## Milestone submission
 
-源文件哈希保存在 manifest 中。未创建远端 Git 仓库；未假定课程网页中未提供的截止日期或报告模板。全部新增文件均在当前交付目录，未改动用户原始目录。
+The supplied assignment screenshot gives **22 November 2026, 11:59 pm** as the milestone deadline and describes a report draft plus supporting code as example materials. It grades pass/fail. The screenshot does not show the course timezone or the linked Course Project page's code submission rules. The later availability closing date is not the deadline. This repository provides the report and reproducible code for that milestone; consult the course page for the final upload location and format.

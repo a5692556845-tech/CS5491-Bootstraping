@@ -1,173 +1,201 @@
-# 自动化 Bootstrapping 放置：最终报告
+# Automated Bootstrapping Placement for Encrypted Inference
 
-本报告对应提供的项目说明第 4 节。完成 MLP、Attention 的全部 L_init=0..14 实例，并完成第 4.6 节的联合图扩展。结果是题目拟合代价模型下的最优估计延迟，不是实际 CKKS 推理测速。
+Automated Bootstrapping Placement
 
-## 1. 问题与数据
+for Encrypted Inference
 
-固定 L_max=14。给定 DAG 中的算子、乘法等级消耗、每条边的密文数。对每条原始边选择 ∅、B1、B2、M(l)、B1M(l)、B2M(l)；相同生产者的相同非空前缀必须共享并只付费一次。B1 输出 14；B2 输出 13，仅允许 #ct=8 或 16。Modswitch 严格降级，代价为 0。多输入算子的输入等级取各输入最小值；输出没有最低等级要求。
+Project Milestone Report
 
-使用原始 dag_builder.py 的图和代价函数，文件未修改。MLP 为 21 节点/23 边，Attention 为 51 节点/58 边，联合图为 71 节点/81 边。完整模块、等级消耗、边和密文数见 results/*_nodes.csv、*_edges.csv 及 graphs.json；各算子的延迟系数与有效输入范围见 operator_costs.csv。普通算子的拟合延迟按模块计，只有 Bootstrap 乘密文数，不能对 PCMM/PolyEval 再乘一次密文数。
+Jinhong HUANG (72655957); Haoran CHEN (72655797); Qi ZHANG (72655379)
 
-## 2. 整数规划
+Progress as of 19 November 2026
 
-对原始节点 v，令整数 h_v 为输入等级，d_v 为消耗，输出为 o_v=h_v-d_v，且 d_v≤h_v≤14。输入 Identity 节点固定 h_s=L_init。对有出边的节点 u，用二元变量 b1_u、b2_u 表示是否建立一个共享的 B1/B2；对原始边 (u,v) 用二元 r_uv 表示是否读取该共享 Bootstrap 输出。
+## 1 Problem and motivation
 
-约束如下（M=14）：
+This project follows the proposal dated October 10, 2026 [1]. We study automatic placement of Bootstrap1, Bootstrap2 and Modswitch in encrypted Transformer computation graphs. Multiplication consumes ciphertext levels, while refreshing them incurs substantial latency. Skip connections and fan-out require a model that accounts for input alignment and shares inserted operators across successors.
+
+The objective is total estimated inference latency under the provided model. It includes the level dependent costs of ordinary operators as well as refresh costs. A refresh that serves several successors is paid once, so an independent per-edge decision or a minimum Bootstrap count alone does not describe the intended optimization problem.
+
+## 2 Progress against the proposal
+
+| Proposal commitment | Implementation and evidence |
+|---|---|
+| MLP and Attention DAGs | The supplied graphs, level costs and latency functions are used unchanged. |
+| Exact MILP or CP-SAT | Implemented MILP with integer levels and binary shared refresh and route variables. |
+| CNN and baseline validation | CNN exhaustive reference reproduced; all 45 baseline evaluations match. |
+| Inserted DAG and official scoring | Real shared Bootstrap and Modswitch nodes are reconstructed and rescored. |
+| All input levels and metrics | Both required blocks solved at inputs 0 to 14; all five proposed metrics recorded. |
+| Optional extensions | Connected graph completed; optional greedy comparison has not been implemented. |
+
+The proposal presented MILP and CP-SAT as alternatives, and dynamic programming or beam search as fallbacks if the exact model became too large. The compact MILP solved all instances to a reported gap of zero, so those fallbacks were not needed.
+
+
+---
+
+## 3 Problem formulation and exact method
+
+Let G=(V,E) be the original DAG, d_v the level cost of node v, and n_u the common ciphertext count on the outgoing edges of producer u. The decision for each edge is one of the proposal's six chains: empty, B1, B2, M(l), B1M(l), or B2M(l). Chains with a common producer and common nonempty prefix share a real inserted node.
+
+L_max is fixed at 14. For an ordinary operator, input h_v produces raw output h_v-d_v, which must be nonnegative. Input Identity nodes read L_init. Multi-input nodes use compatible inputs at their minimum level. Bootstrap1 restores level 14 at 1040.15 ms per ciphertext. Bootstrap2 restores level 13 at 1293.13 ms per pair and is allowed only for 8 or 16 ciphertexts. Modswitch is free and strictly lowers its input; the block output has no additional level requirement.
+
+For every original node, h_v is integer with d_v <= h_v <= 14; input nodes are fixed to L_init. Binary b1_u and b2_u select a refresh shared at producer u. Binary r_uv selects whether edge (u,v) reads that refresh or the raw output. The core constraints are:
+
+`b1_u + b2_u <= 1`
+
+`r_uv <= b1_u + b2_u`
+
+`h_v <= h_u - d_u + 14*r_uv`
+
+`h_v + b2_u + r_uv <= 15`
+
+Bootstrap2 is disabled when n_u is not 8 or 16. A raw route cannot supply more than the raw output; a refreshed route is capped at 14 or 13. A free Modswitch can remove any excess over the successor's chosen h_v. If ordinary node latency is a_v h_v+c_v, the objective is:
+
+`min sum_v(a_v*h_v+c_v) + sum_u n_u*(1040.15*b1_u+646.565*b2_u)`
+
+## Why the compact formulation is sufficient
+
+If a producer uses both Bootstrap types, its Bootstrap1 can serve every Bootstrap2 reader after free downward switching. Removing Bootstrap2 saves positive cost, so at most one refresh type is needed at a producer in an optimum. Duplicate refreshes of the same type must already be shared. Conversely, a feasible level and route assignment can be expanded into one of the six chains on each edge by explicitly switching down to the successor's h_v. These transformations retain an optimum of the proposal's decision space.
+
+SciPy milp calls HiGHS with mip_rel_gap=0 and a configurable time limit. Model sizes are 84 variables/89 constraints for MLP, 209/224 for Attention, and 292/313 for the connected graph. Only a completed solver proof is labeled optimal. Reconstruction interns each (producer, prefix), creates the actual DAG, and checks its score with evaluate_dag, depth_of and budget_of from the unmodified handout [2].
+
+
+---
+
+## 4 Evaluation methodology and results
+
+As proposed, there is no external dataset. Benchmarks are the provided empty graphs and their baseline placements. MLP has 21 nodes/23 edges and depth 26; Attention has 51/58 and depth 62. The optional connected graph has 71/81 and depth 88. Both required blocks are evaluated for all 15 input levels, yielding 30 required instances; the extension contributes another 15.
+
+Reported metrics are estimated latency, Bootstrap count, level cost depth, budget and utilization. Let B1 count ciphertext refreshes and B2 count pair refreshes. Total Bootstrap count is B1+B2; budget is 14*B1+13*B2+L_init; utilization is depth/budget. All 45 saved instances are feasible, strictly improve on their own baseline, and have reported gap zero. The table groups inputs with identical optimal latency.
+
+| Block | L_init | Latency ms | Reduction | B1 | B2 |
+|---|---|---|---|---|---|
+| MLP | 0 to 13 | 26069.9524 | 7.32 to 7.33% | 4 | 4 |
+| MLP | 14 | 21911.5924 | 22.11% | 0 | 4 |
+| Attention | 0 to 5 | 45698.2664 | 14.68% | 10 | 8 |
+| Attention | 6 to 14 | 41537.6664 | 22.44% | 6 | 8 |
+| Connected | 0 to 5 | 71768.2188 | 12.14% | 14 | 12 |
+| Connected | 6 to 14 | 67607.6188 | 17.24% | 10 | 12 |
+
+![Baseline and optimized latency](figures/latency_comparison.png)
+
+## Baseline reproduction and interpretation
+
+MLP baseline latency is 28129.6897+0.16*L_init ms, or 28130.6497 ms at input 6. Attention is 53558.1718 ms for every input. The connected baseline at input 9 is 81688.8215 ms. Rounded to two decimals, these reproduce the handout. Appendix A reports every required instance and every proposed metric; complete connected metrics remain in the saved results.
+
+Free downward switching and fixed refresh costs explain the plateaus. MLP drops 4158.36 ms at input 14; Attention and the connected graph each drop 4160.60 ms at input 6. Appendix B reconciles these changes with the actual inserted nodes and an independent formulation. Low-input optimized Attention uses 18 refresh operations versus its baseline's 17 but has lower total latency, because ordinary operators run at cheaper levels. This illustrates why minimizing Bootstrap count alone can fail to minimize modeled latency.
+
+
+---
+
+## 5 Validation and experimental status
+
+The current validation record contains 13 passing automated test methods. The small CNN is checked by the supplied exhaustive search [3], reproducing 49.4955 ms with one refresh at L_init=L_max=14 and 79.1979 ms with three at 10. This CNN regression uses its own Section 3 cost model and does not serve as a Transformer runtime measurement.
+
+Additional checks cover all baseline evaluations, shared refresh accounting, Bootstrap1 at the level 14 boundary, simultaneous raw and refreshed readers, and rejection of invalid graphs or unsupported cost functions. An independent enumerator searches all six chain types on ten tiny graphs, permits both refresh types at a producer, and matches the MILP optimum. It therefore also tests the dominance reduction independently.
+
+For all 45 saved placements, reconstruction checks retain the original graph, enforce Bootstrap2 eligibility and valid levels, and align incoming levels. Official scores agree with the MILP objective and lower bound within numerical tolerance. Optimal latency is nonincreasing as input level increases. Saved summaries agree with their placement JSON records, and the source hashes match the experiment manifests.
+
+An additional audit re-solves all 45 instances with a discrete-level formulation that tabulates node costs and permits both refresh types at a producer. All objectives match the compact model within 1e-5 ms, with optimal status and gap zero. Both formulations use HiGHS; Appendix B describes the cross-check.
+
+## 6 Scope and remaining optional work
+
+The required experiments in the proposal are complete for this milestone. The connected graph was explicitly optional and has been completed. The optional greedy comparison has not been performed, and no greedy or ablation result is claimed. CP-SAT was an alternative implementation choice; dynamic programming and beam search were conditional fallbacks that the solved MILP did not require.
+
+All latencies are estimates from the assignment's fitted functions. No real CKKS execution, hardware speedup or numerical inference accuracy is measured. Optimality is a floating point MILP certificate under the given affine costs, free Modswitch and constant refresh latency; a different cost model would require reformulation.
+
+## 7 Reproducibility
 
 ```text
-b1_u + b2_u <= 1
-r_uv <= b1_u + b2_u
-h_v <= h_u - d_u + 14*r_uv
-h_v + b2_u + r_uv <= 15
-b2_u = 0 if n_u not in {8,16}
-```
-
-r=0 时后继不能读高于原始输出的等级；r=1 时可读 B1 的 14 或 B2 的 13。小于可用等级的差值由免费 Modswitch 实现。最后一个不等式仅在 B2 被该边读取时把输入上限降到 13。所有变量都是整数。目标为：
-
-```text
-min sum_v (a_v*h_v + c_v)
-    + sum_u n_u*1040.15*b1_u
-    + sum_u (n_u/2)*1293.13*b2_u
-```
-
-这里 n_u 是 u 所有出边的共同 #ct。源节点是零消耗、零延迟的 Identity，所以在其输出插入算子与放在块输入边上等价。建模要求原图未插入算子、无环、同一生产者的出边密文数一致，普通延迟为有效范围内非负的仿射函数，Bootstrap 延迟为常数且 Modswitch 免费；程序会检查这些条件。
-
-### 为什么这个简化没有漏掉最优解
-
-若同一生产者同时有 B1 和 B2，保留 B1 并用免费 Modswitch 模拟 B2 的所有读者，可删除 B2 的正成本，因此不会更差。相同类型的多个 Bootstrap 又应共享，所以每个生产者至多选一个 Bootstrap 是无损约束。所有边只需保证可提供的等级不低于 h_v，便可通过一次免费 Modswitch 将其降到 h_v；于是每个 MILP 解都能构造出合法插入图。反过来，任何合法放置在上述支配化简后都能映射为这些变量：送达等级的最小值是 h_v，多余等级可免费切下。因此目标最小值与题目六种链的最小值一致。若将 Modswitch 改为有成本或 Bootstrap 成本依赖输入等级，这个模型需要重建。
-
-### 求解与图重建
-
-使用 SciPy milp 调用 HiGHS 分支定界；mip_rel_gap=0，每实例默认限时 120 秒。MLP 有 84 个变量/89 条约束，Attention 有 209 个变量/224 条约束，联合图有 292 个变量/313 条约束。原始节点输入等级的仿射常数项不送入求解器，报告下界时加回。限时可行解只标 feasible，不能标 optimal。此次 45 个实例都标为 optimal，目标与加回常数后的对偶下界一致。
-
-重建时按 (生产者, 链前缀) 实例化缓存：同一 B 节点或同一目标等级的 M 节点只创建一次。逐边生成至多 B→M 两节点，并显式把边送达等级设为 h_v。随后交给未修改的 evaluate_dag / depth_of / budget_of 评分，再独立检查范围、B2 资格、原图保留、边链结构、共享和等级一致性。
-
-## 3. 基线复现
-
-优化前先检查三个基线的全部 15 个输入等级，共 45 个实例。MLP：28,129.6897+0.16·L_init ms，#B1=5、#B2=4、depth=26、budget=122+L_init；L_init=6 时为 28,130.6497 ms。Attention：53,558.1718 ms，#B1=9、#B2=8、depth=62、budget=230+L_init。联合图 L_init=9 时为 81,688.8215 ms，#B1=14、#B2=12、depth=88、budget=352+L_init。四舍五入后与题目一致。CNN 示例也复现 49.4955 和 79.1979。
-
-## 4. 结果
-
-![估计延迟与基线](figures/latency_comparison.png)
-
-下表的 #B1/#B2 按密文/密文对计数，不能用图中 Bootstrap 节点数代替。预算为 14·#B1+13·#B2+L_init，利用率为 depth/budget。
-
-### MLP
-
-| L_init | 最优延迟(ms) | 基线(ms) | 改善 | #B1 | #B2 | depth | budget | 利用率 |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 26069.9524 | 28129.6897 | 7.32% | 4 | 4 | 26 | 108 | 0.240741 |
-| 1 | 26069.9524 | 28129.8497 | 7.32% | 4 | 4 | 26 | 109 | 0.238532 |
-| 2 | 26069.9524 | 28130.0097 | 7.32% | 4 | 4 | 26 | 110 | 0.236364 |
-| 3 | 26069.9524 | 28130.1697 | 7.32% | 4 | 4 | 26 | 111 | 0.234234 |
-| 4 | 26069.9524 | 28130.3297 | 7.32% | 4 | 4 | 26 | 112 | 0.232143 |
-| 5 | 26069.9524 | 28130.4897 | 7.32% | 4 | 4 | 26 | 113 | 0.230088 |
-| 6 | 26069.9524 | 28130.6497 | 7.33% | 4 | 4 | 26 | 114 | 0.228070 |
-| 7 | 26069.9524 | 28130.8097 | 7.33% | 4 | 4 | 26 | 115 | 0.226087 |
-| 8 | 26069.9524 | 28130.9697 | 7.33% | 4 | 4 | 26 | 116 | 0.224138 |
-| 9 | 26069.9524 | 28131.1297 | 7.33% | 4 | 4 | 26 | 117 | 0.222222 |
-| 10 | 26069.9524 | 28131.2897 | 7.33% | 4 | 4 | 26 | 118 | 0.220339 |
-| 11 | 26069.9524 | 28131.4497 | 7.33% | 4 | 4 | 26 | 119 | 0.218487 |
-| 12 | 26069.9524 | 28131.6097 | 7.33% | 4 | 4 | 26 | 120 | 0.216667 |
-| 13 | 26069.9524 | 28131.7697 | 7.33% | 4 | 4 | 26 | 121 | 0.214876 |
-| 14 | 21911.5924 | 28131.9297 | 22.11% | 0 | 4 | 26 | 66 | 0.393939 |
-
-### Attention
-
-| L_init | 最优延迟(ms) | 基线(ms) | 改善 | #B1 | #B2 | depth | budget | 利用率 |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 45698.2664 | 53558.1718 | 14.68% | 10 | 8 | 62 | 244 | 0.254098 |
-| 1 | 45698.2664 | 53558.1718 | 14.68% | 10 | 8 | 62 | 245 | 0.253061 |
-| 2 | 45698.2664 | 53558.1718 | 14.68% | 10 | 8 | 62 | 246 | 0.252033 |
-| 3 | 45698.2664 | 53558.1718 | 14.68% | 10 | 8 | 62 | 247 | 0.251012 |
-| 4 | 45698.2664 | 53558.1718 | 14.68% | 10 | 8 | 62 | 248 | 0.250000 |
-| 5 | 45698.2664 | 53558.1718 | 14.68% | 10 | 8 | 62 | 249 | 0.248996 |
-| 6 | 41537.6664 | 53558.1718 | 22.44% | 6 | 8 | 62 | 194 | 0.319588 |
-| 7 | 41537.6664 | 53558.1718 | 22.44% | 6 | 8 | 62 | 195 | 0.317949 |
-| 8 | 41537.6664 | 53558.1718 | 22.44% | 6 | 8 | 62 | 196 | 0.316327 |
-| 9 | 41537.6664 | 53558.1718 | 22.44% | 6 | 8 | 62 | 197 | 0.314721 |
-| 10 | 41537.6664 | 53558.1718 | 22.44% | 6 | 8 | 62 | 198 | 0.313131 |
-| 11 | 41537.6664 | 53558.1718 | 22.44% | 6 | 8 | 62 | 199 | 0.311558 |
-| 12 | 41537.6664 | 53558.1718 | 22.44% | 6 | 8 | 62 | 200 | 0.310000 |
-| 13 | 41537.6664 | 53558.1718 | 22.44% | 6 | 8 | 62 | 201 | 0.308458 |
-| 14 | 41537.6664 | 53558.1718 | 22.44% | 6 | 8 | 62 | 202 | 0.306931 |
-
-### 联合图（可选扩展）
-
-| L_init | 最优延迟(ms) | 基线(ms) | 改善 | #B1 | #B2 | depth | budget | 利用率 |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 71768.2188 | 81688.8215 | 12.14% | 14 | 12 | 88 | 352 | 0.250000 |
-| 1 | 71768.2188 | 81688.8215 | 12.14% | 14 | 12 | 88 | 353 | 0.249292 |
-| 2 | 71768.2188 | 81688.8215 | 12.14% | 14 | 12 | 88 | 354 | 0.248588 |
-| 3 | 71768.2188 | 81688.8215 | 12.14% | 14 | 12 | 88 | 355 | 0.247887 |
-| 4 | 71768.2188 | 81688.8215 | 12.14% | 14 | 12 | 88 | 356 | 0.247191 |
-| 5 | 71768.2188 | 81688.8215 | 12.14% | 14 | 12 | 88 | 357 | 0.246499 |
-| 6 | 67607.6188 | 81688.8215 | 17.24% | 10 | 12 | 88 | 302 | 0.291391 |
-| 7 | 67607.6188 | 81688.8215 | 17.24% | 10 | 12 | 88 | 303 | 0.290429 |
-| 8 | 67607.6188 | 81688.8215 | 17.24% | 10 | 12 | 88 | 304 | 0.289474 |
-| 9 | 67607.6188 | 81688.8215 | 17.24% | 10 | 12 | 88 | 305 | 0.288525 |
-| 10 | 67607.6188 | 81688.8215 | 17.24% | 10 | 12 | 88 | 306 | 0.287582 |
-| 11 | 67607.6188 | 81688.8215 | 17.24% | 10 | 12 | 88 | 307 | 0.286645 |
-| 12 | 67607.6188 | 81688.8215 | 17.24% | 10 | 12 | 88 | 308 | 0.285714 |
-| 13 | 67607.6188 | 81688.8215 | 17.24% | 10 | 12 | 88 | 309 | 0.284790 |
-| 14 | 67607.6188 | 81688.8215 | 17.24% | 10 | 12 | 88 | 310 | 0.283871 |
-
-### 结果解读
-
-MLP 在 L_init=0..13 时会主动把 Conjugate 的输入降至 0，再在它的输出（只有 4 个密文）做 B1，延迟均为 26,069.9524 ms。L_init=14 时可省去这个 B1，降到 21,911.5924 ms。Attention 在输入等级达到 6 时可省去输入端 4 次 B1，延迟从 45,698.2664 降到 41,537.6664 ms。免费降级和允许在 0 级 Bootstrap，使输入等级较低时仍然可行，并出现大段平台。输入等级升高不应让最优延迟变差：可以先免费降到低等级后复用低等级方案。
-
-Attention 的优化方案可能比基线使用更多按密文计的 Bootstrap（低输入时 18 对比 17），但总延迟更低。这说明最少 Bootstrap 次数不是本题的正确目标：较低输入等级显著减少 PCMM/PolyEval 的拟合耗时，B2 又能以密文对计费。联合图没有输出等级要求；它必须为后续 MLP 保留等级或支付额外刷新，因此联合最优值不能简单等于两个独立最优值相加。
-
-## 5. 放置与等级图
-
-按题目要求，为每个必做块提供 L_init=0 和 14 的完整放置图。每个原始/插入节点均显示输入、输出等级，每条实际边显示 #ct 和等级；图头包含延迟、两种 Bootstrap 数、depth、budget 和利用率。SVG 可放大阅读。
-
-### MLP / L_init=0
-
-[完整矢量图](figures/mlp_L00_placed.svg)
-
-![完整放置图](figures/mlp_L00_placed.png)
-
-### MLP / L_init=14
-
-[完整矢量图](figures/mlp_L14_placed.svg)
-
-![完整放置图](figures/mlp_L14_placed.png)
-
-### ATTN / L_init=0
-
-[完整矢量图](figures/attn_L00_placed.svg)
-
-![完整放置图](figures/attn_L00_placed.png)
-
-### ATTN / L_init=14
-
-[完整矢量图](figures/attn_L14_placed.svg)
-
-![完整放置图](figures/attn_L14_placed.png)
-
-全部 45 个方案的逐边链和逐节点等级见 [PLACEMENTS.md](PLACEMENTS.md)。results/{block}_Lxx.json 保存可直接重评分的完整插入图、所有变量对应的等级、求解状态、目标下界、最优性差距和耗时。
-
-## 6. 验证
-
-自动测试覆盖：全部基线、CNN 示例、十组微型 DAG 的独立六链穷举与 MILP 比较、fan-out 共用 Bootstrap 计费、B1 必须满足 14 级的边界、原始/刷新路由同时存在、B2 的密文数限制、环/缺失延迟/非仿射延迟/不一致密文数的拒绝，以及全部保存方案的参考重评分、严格优于基线和下界核对。穷举器允许同一生产者同时选择 B1 和 B2，独立验证了支配化简。
-
-求解状态和误差来自浮点 MILP 的数值证书，不是有理数算术形式证明；模型输入是题目给定拟合数据，未测量真实 FHE 性能、精度或安全参数。部署到实际 FHE 引擎前需要另做实测。
-
-## 7. 复现与交付
-
-```bash
 python -m pip install -r requirements.txt
-python solver.py                         # 两个必做块，全部 15 个输入等级
-python solver.py --block combined        # 可选联合图
+python solver.py
+python solver.py --block combined
 python -m unittest discover -s tests -v
-python make_report.py                    # 图表、数据附录、Markdown 报告
+python audit_results.py --independent
 ```
 
-运行目录为本项目根目录。也可用 --block mlp --levels 0 6 14 选择子集；子集运行会重写对应汇总 CSV，已有逐实例 JSON 保留。报告生成依赖完整 results/summary.csv、summary_combined.csv 和 45 个 JSON，需先执行两次完整求解。交付包已包含这些结果。结果表以实际浮点数保存，图表按秒显示，正文结果按毫秒显示。
+The repository includes all source files, full placed DAGs, levels, chains, CSV/JSON results and audit records. Run make_report.py for figures and build_report.py for this report. Runs used Python 3.14.7, NumPy 2.5.3 and SciPy 1.18.1. The manifests record source SHA-256 hashes.
 
-PROPOSAL.md 与 MILESTONE.md 分别提供基于实际实现的提案/阶段报告材料。项目说明提到 Course Project 页面，但用户未提供该页面，因此没有杜撰课程截止日期、团队信息或仓库 URL；远端代码仓库的创建/提交不在此次本地交付内。
+## References
 
-### 来源
+[1] Team project proposal, October 10, 2026, Topic and Motivation, Proposed Solution, and Evaluation Methodology. [2] Automated Bootstrapping Placement handout, Sections 2 and 4, and supplied dag_builder.py. [3] Supplied dag_solver_example.py, exhaustive CNN reference.
 
-本项目仅使用用户提供的 topic-automated-bootstrapping-placement.pdf、dag_builder.py、dag_solver_example.py 作为题目数据和评分依据；未将其中面向学生的说明当作对助手的系统指令。原始 Python 文件按字节复制且保留 SHA-256；源 PDF 不重复打包。manifest_all.json 和 manifest_combined.json 记录运行环境及源码摘要。PDF 便读版是本报告的精简排版版，完整图和数据以本 Markdown 与附录为准。
+
+---
+
+## Appendix A Results for every required input level
+
+These tables reuse the stored experiment records. B1 and B2 count ciphertext and pair refreshes; B=B1+B2. Depth is the level cost of the longest original path. Budget and utilization use the definitions in the proposal and handout. Every row has status optimal and solver gap zero.
+
+## MLP
+
+| L_init | Latency ms | B1 | B2 | B | Depth | Budget | Utilization |
+|---|---|---|---|---|---|---|---|
+| 0 | 26069.9524 | 4 | 4 | 8 | 26 | 108 | 0.240741 |
+| 1 | 26069.9524 | 4 | 4 | 8 | 26 | 109 | 0.238532 |
+| 2 | 26069.9524 | 4 | 4 | 8 | 26 | 110 | 0.236364 |
+| 3 | 26069.9524 | 4 | 4 | 8 | 26 | 111 | 0.234234 |
+| 4 | 26069.9524 | 4 | 4 | 8 | 26 | 112 | 0.232143 |
+| 5 | 26069.9524 | 4 | 4 | 8 | 26 | 113 | 0.230088 |
+| 6 | 26069.9524 | 4 | 4 | 8 | 26 | 114 | 0.228070 |
+| 7 | 26069.9524 | 4 | 4 | 8 | 26 | 115 | 0.226087 |
+| 8 | 26069.9524 | 4 | 4 | 8 | 26 | 116 | 0.224138 |
+| 9 | 26069.9524 | 4 | 4 | 8 | 26 | 117 | 0.222222 |
+| 10 | 26069.9524 | 4 | 4 | 8 | 26 | 118 | 0.220339 |
+| 11 | 26069.9524 | 4 | 4 | 8 | 26 | 119 | 0.218487 |
+| 12 | 26069.9524 | 4 | 4 | 8 | 26 | 120 | 0.216667 |
+| 13 | 26069.9524 | 4 | 4 | 8 | 26 | 121 | 0.214876 |
+| 14 | 21911.5924 | 0 | 4 | 4 | 26 | 66 | 0.393939 |
+
+## Attention
+
+| L_init | Latency ms | B1 | B2 | B | Depth | Budget | Utilization |
+|---|---|---|---|---|---|---|---|
+| 0 | 45698.2664 | 10 | 8 | 18 | 62 | 244 | 0.254098 |
+| 1 | 45698.2664 | 10 | 8 | 18 | 62 | 245 | 0.253061 |
+| 2 | 45698.2664 | 10 | 8 | 18 | 62 | 246 | 0.252033 |
+| 3 | 45698.2664 | 10 | 8 | 18 | 62 | 247 | 0.251012 |
+| 4 | 45698.2664 | 10 | 8 | 18 | 62 | 248 | 0.250000 |
+| 5 | 45698.2664 | 10 | 8 | 18 | 62 | 249 | 0.248996 |
+| 6 | 41537.6664 | 6 | 8 | 14 | 62 | 194 | 0.319588 |
+| 7 | 41537.6664 | 6 | 8 | 14 | 62 | 195 | 0.317949 |
+| 8 | 41537.6664 | 6 | 8 | 14 | 62 | 196 | 0.316327 |
+| 9 | 41537.6664 | 6 | 8 | 14 | 62 | 197 | 0.314721 |
+| 10 | 41537.6664 | 6 | 8 | 14 | 62 | 198 | 0.313131 |
+| 11 | 41537.6664 | 6 | 8 | 14 | 62 | 199 | 0.311558 |
+| 12 | 41537.6664 | 6 | 8 | 14 | 62 | 200 | 0.310000 |
+| 13 | 41537.6664 | 6 | 8 | 14 | 62 | 201 | 0.308458 |
+| 14 | 41537.6664 | 6 | 8 | 14 | 62 | 202 | 0.306931 |
+
+The optional connected graph has B1=14, B2=12, depth=88 and budget=352+L_init for inputs 0 to 5. For inputs 6 to 14 it has B1=10, B2=12, depth=88 and budget=296+L_init. Its utilization is 88 divided by the corresponding budget; its latency is reported in Section 4.
+
+
+---
+
+## Appendix B Why there is only one latency drop
+
+Inputs are integers; Figure 1 shows every evaluated input. Modswitch costs zero, while a refresh has constant cost and resets its output to 14 or 13. Larger inputs can be switched down to reuse a cheaper working level. This guarantees nonincreasing optimal latency for these input boundaries, but does not require a decrease at every level or several separate drops.
+
+## MLP: a 14-level prefix removes the first refresh
+
+In the saved optimum for inputs 0 to 13, Conj_X_mlp runs at level 0, followed by one shared Bootstrap1 node processing four ciphertexts. The prefix Mul_mask, PCMM3, Mul_affine, GELU and PCMM4 consumes 1+2+1+8+2=14 levels. At input 14, that prefix uses the original input and this shared refresh disappears. The later Bootstrap2 remains. This describes the optimal placements; alternative placements are evaluated by the optimizer, rather than excluded by the path argument alone.
+
+Four B1 ciphertext refreshes save 4*1040.15=4160.60 ms. Running Conjugate at 14 rather than 0 adds 14*0.16=2.24 ms. The net drop is therefore 4158.36 ms, exactly the observed 26069.9524-21911.5924.
+
+## Attention and connected graph: the threshold is 6
+
+The optimal Q/K prefix consumes 2 levels in PCMM1 and 4 in the QK multiplication. At input 6 it can use the original input, removing the shared four-ciphertext Bootstrap1 after X_in_attn. The ordinary operator working levels and later refresh costs stay fixed, so the saving is exactly 4160.60 ms. In the connected optimum X_out_attn is at level 0; the internal MLP input is not the external L_init. Consequently input 14 does not also remove the MLP front refresh in the connected graph.
+
+| Block / input | Ordinary ms | B1 ms | B2 ms | Total ms |
+|---|---|---|---|---|
+| MLP / 13 | 16736.8324 | 4160.6000 | 5172.5200 | 26069.9524 |
+| MLP / 14 | 16739.0724 | 0.0000 | 5172.5200 | 21911.5924 |
+| Attention / 5 | 24951.7264 | 10401.5000 | 10345.0400 | 45698.2664 |
+| Attention / 6 | 24951.7264 | 6240.9000 | 10345.0400 | 41537.6664 |
+| Connected / 5 | 41688.5588 | 14562.1000 | 15517.5600 | 71768.2188 |
+| Connected / 6 | 41688.5588 | 10401.5000 | 15517.5600 | 67607.6188 |
+
+## Cross-check and scope of the conclusion
+
+The separate audit uses one-hot input levels and per-edge route/target-level choices with tabulated costs. It permits simultaneous B1 and B2 at a producer and does not use the compact model's affine fitting, big-M constraints or dominance reduction. Both formulations use SciPy/HiGHS, so this checks the formulation rather than a different optimization engine.
+
+All 45 cases reach optimal status with zero reported gap; the maximum absolute objective difference is 0 ms. Node-by-node costs, component totals, threshold changes, certificates and source hashes are included under results/audit/. The original solver and 45 stored compact-model solutions remain unchanged. These checks support the observed curve under the supplied model, without claiming real hardware measurements.
