@@ -1,7 +1,5 @@
 # Automated Bootstrapping Placement for Encrypted Inference
 
-CS5491 project milestone, 22 November 2026.
-
 **Jinhong HUANG (72655957); Haoran CHEN (72655797); Qi ZHANG (72655379)**
 
 An exact MILP places shared Bootstrap1, Bootstrap2 and free Modswitch operators in the supplied Transformer DAGs. It minimizes the assignment's estimated total latency, reconstructs an actual inserted DAG, and checks it using the unmodified reference scorer. The implementation follows our [project proposal](docs/Project_Proposal.pdf).
