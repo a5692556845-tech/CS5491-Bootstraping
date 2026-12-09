@@ -4,7 +4,7 @@ Jinhong HUANG (72655957); Haoran CHEN (72655797); Qi ZHANG (72655379)
 
 This directory is the final-report reproduction root. It adds the complete compact
 MILP, discrete-level audit, tests, exact certificates, placements and final report.
-The older `automated_bootstrapping_placement/` directory may remain as an archive.
+Earlier milestone versions remain available in Git history.
 
 ## Environment and commands
 
@@ -63,4 +63,4 @@ Only one optimum per instance is certified; tied placements can differ on re-sol
 The final-report reproduction root is `final_submission/` in this public repository.
 The graded commit is the exact hash supplied with the Canvas submission. This
 directory includes the final report and all its verification components. Earlier
-project files remain under `automated_bootstrapping_placement/` for reference.
+project versions remain available in Git history.

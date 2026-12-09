@@ -25,6 +25,6 @@ All 45 supplied cases have feasible placements with matching exact lower bounds.
 Results concern the course's estimated-latency model, not measured FHE runtime.
 Original course material retains its provenance in `final_submission/NOTICE.md`.
 
-Earlier milestone material remains in `automated_bootstrapping_placement/`;
-the final report's complete reproduction workflow is in `final_submission/`.
+Earlier milestone versions remain available in Git history. The current
+checkout contains one complete reproduction workflow in `final_submission/`.
 The exact graded commit is provided with the Canvas submission.
