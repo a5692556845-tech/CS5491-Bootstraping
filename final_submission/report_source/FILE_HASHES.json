@@ -1,5 +1,5 @@
 {
-  "BUILD_CHECKS.json": "2b77b5c1fc25952fd887660fdd2e2640c80c9a7dd2eef3036578dff193c54715",
+  "BUILD_CHECKS.json": "02510adcbfc719500ddf752ca54666a646e9984d48f5de058144bdc551751c6f",
   "data/attn_example_L00.json": "43afdbb6e1fe75e1c882dee9bfbff9fb24a6d8006f6606e94f09ed83bfcc9222",
   "data/attn_example_L14.json": "093704f54c90755a52a9b13cc5d10a3666827ddc81080e9f1c9d9df6c7123f03",
   "data/baselines.csv": "fa3a54b0cfca24a8ff0c433a3ae860906c4b52ec1ac3cfba6dcfde43f9e5d1dd",
@@ -34,14 +34,14 @@
   "fonts/timesbi.ttf": "5d78b5c66ac8e9c3fc94bd4ead792e1127f5f3faa29f768ff9b599339afe95bf",
   "fonts/timesi.ttf": "11e6aae7436a5f2442eada66493d1767c78dde02acedc0afa6e7d0afeb0f3a14",
   "main.tex": "c042639f0235506f7caaffae6bab68610949191ba7573495626a243faf0770fb",
-  "README_Overleaf_中文.txt": "96c80e6ceb8e3b8f84b24f4606423ac48391eeefbf9427a973d9653d6e392ed8",
+  "README_Overleaf_中文.txt": "ffbe22fae7cb23f1aa9df04e1db12aa4d3245ed753dccf126032cef20883ca47",
   "sections/01_problem_model.tex": "e07fdb03fbb4fbb1406d35ec06ed17fcd47acd088869a9ad22a40a7ba05db5a4",
   "sections/02_solution_results.tex": "d77f391fbe8d1efb61abefc4a1d89e82f53ef3933968d70fef14a62bc53174ba",
   "sections/03_analysis.tex": "6ce16a82bb928ba313c44651cbe1a8d6c65c5b982037d65cedaeff3eb7240b94",
-  "sections/04_validation_conclusion.tex": "ff6aafbc3b4d153fc073b5645889f634fdc04cc005c0f9a5206369af9054cffd",
-  "sections/05_references.tex": "7659e3fd1bd90c884d02b7ea6a5893d87317a3637d122161b0bcc59add244c76",
+  "sections/04_validation_conclusion.tex": "c4efb8cb6498e90f2b0267794a4537682731ff7a84c6d9eaf417f06377f48cce",
+  "sections/05_references.tex": "0d038aa6aaef3cbd63253c899367ace58d0a3fda6f649f102e972b35a57f783c",
   "tables/decomposition.tex": "2a76987141c4f69a0c645b652f3959afab130547bbba80bb9339afbc246ececa",
   "tables/results.tex": "2c2b9e315dd5601cc9fdc3ebc813bfeac1726dfe1792fda47727c434e36099bb",
   "tables/runtime.tex": "26c057f77b09f9ebe8ee0a71ebe71b0848127a015e6daada512696c6683717a0",
-  "提交核对.txt": "9ebe046418bb52e140b2ab2b4987d027580a61a713ca1f1ae12c09a65c915d4a"
+  "提交核对.txt": "67dcdc2a1c06b165639db3462eb3b2e597d52544a30cbfacec632e57877def00"
 }

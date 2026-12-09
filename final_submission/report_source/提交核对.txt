@@ -1,3 +1,5 @@
-﻿CS5491：正文4页，参考文献另1页。代码根目录为 final_submission/。
-Canvas 提交公开仓库URL、精确commit与最终报告PDF。
+﻿CS5491：正文4页，参考文献另1页。Canvas 仅上传 Final_Report.pdf。
+公开仓库URL、评分代码commit与代码入口均已写入PDF第5页参考文献[4]。
+评分代码版本：a8a4f4b37a114144c9df701377879e3644a961fb
+代码根目录：final_submission/。
 Overleaf 用 XeLaTeX 编译 main.tex。

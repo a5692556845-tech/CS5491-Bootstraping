@@ -4,7 +4,7 @@ Jinhong HUANG (72655957), Haoran CHEN (72655797), Qi ZHANG (72655379).
 
 **Final submission:** use [`final_submission/`](final_submission/).
 
-- [Final report PDF](final_submission/Final_Report.pdf): four main-content pages plus references.
+- [Final report PDF](final_submission/Final_Report.pdf): four main-content pages plus references; includes the repository URL and full graded code commit for PDF-only Canvas submission.
 - [Editable Overleaf project](final_submission/Final_Report_Overleaf.zip): XeLaTeX, `main.tex`.
 - [Report source files](final_submission/report_source/).
 - [Setup, exact reproduction commands and expected outputs](final_submission/README.md).
@@ -27,4 +27,4 @@ Original course material retains its provenance in `final_submission/NOTICE.md`.
 
 Earlier milestone versions remain available in Git history. The current
 checkout contains one complete reproduction workflow in `final_submission/`.
-The exact graded commit is provided with the Canvas submission.
+The graded code revision is `a8a4f4b37a114144c9df701377879e3644a961fb`, embedded in reference [4] of the PDF. Upload the PDF to Canvas; all required code-access information is inside it.

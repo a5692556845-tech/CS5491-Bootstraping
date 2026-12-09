@@ -22,5 +22,6 @@ evidence/ 保存本次复核的命令和原始日志。
 
 此 ZIP 是报告工程，不替代 Python 代码仓库。文中的 Python 命令从原完整代码根目录运行。
 公开仓库：https://github.com/a5692556845-tech/CS5491-Bootstraping
-最终代码根目录：final_submission/。Canvas 的精确版本以提交时填写的 commit 为准。
+最终代码根目录：final_submission/。评分代码版本：a8a4f4b37a114144c9df701377879e3644a961fb。
+Canvas 仅上传最终报告 PDF；仓库地址、完整 commit 和代码入口已写入第 5 页参考文献 [4]。
 此报告保留参考文献页：正文4页，参考文献另1页。

@@ -45,7 +45,7 @@ Attention: 45698.2664 ms at 0-5; 41537.6664 ms at 6-14.
 Connected: 71768.2188 ms at 0-5; 67607.6188 ms at 6-14.
 These are estimated inference costs, not optimization runtime or measured FHE execution.
 
-- Final_Report.pdf: four main-content pages plus one reference page.
+- Final_Report.pdf: four main-content pages plus one reference page; includes the public repository, full graded code commit and code directory. Upload this PDF to Canvas.
 - Final_Report_Overleaf.zip: editable text/tables/TikZ/PGFPlots; compile main.tex with XeLaTeX.
 - results/: every input, explicit inserted DAGs, levels, counts, budgets and bounds.
 - figures/full_dags/: complete MLP and Attention examples at inputs 0 and 14.
@@ -61,6 +61,4 @@ Only one optimum per instance is certified; tied placements can differ on re-sol
 ## Graded version
 
 The final-report reproduction root is `final_submission/` in this public repository.
-The graded commit is the exact hash supplied with the Canvas submission. This
-directory includes the final report and all its verification components. Earlier
-project versions remain available in Git history.
+The graded code revision is `a8a4f4b37a114144c9df701377879e3644a961fb`, printed in reference [4] of Final_Report.pdf. The current PDF and editable sources include this submission information. This directory contains the report and all verification components. Earlier project versions remain available in Git history.
