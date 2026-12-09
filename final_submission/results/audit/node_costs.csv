@@ -1,0 +1,2918 @@
+block,l_init,node,operator,input_level,output_level,charged_units,cost_ms,label
+mlp,0,X_in_mlp,Identity,0,0,1,0.0,X
+mlp,0,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,0,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,0,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,0,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,0,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,0,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,0,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,0,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,0,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,0,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,0,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,0,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,0,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,0,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,0,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,0,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,0,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,0,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,0,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,0,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,0,insert_000_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,0,insert_001_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,0,insert_002_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,0,insert_003_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,0,insert_004_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,1,X_in_mlp,Identity,1,1,1,0.0,X
+mlp,1,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,1,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,1,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,1,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,1,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,1,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,1,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,1,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,1,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,1,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,1,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,1,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,1,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,1,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,1,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,1,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,1,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,1,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,1,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,1,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,1,insert_000_Modswitch,Modswitch,1,0,1,0.0,after X_in_mlp: M(0)
+mlp,1,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,1,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,1,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,1,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,1,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,2,X_in_mlp,Identity,2,2,1,0.0,X
+mlp,2,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,2,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,2,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,2,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,2,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,2,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,2,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,2,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,2,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,2,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,2,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,2,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,2,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,2,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,2,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,2,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,2,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,2,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,2,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,2,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,2,insert_000_Modswitch,Modswitch,2,0,1,0.0,after X_in_mlp: M(0)
+mlp,2,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,2,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,2,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,2,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,2,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,3,X_in_mlp,Identity,3,3,1,0.0,X
+mlp,3,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,3,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,3,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,3,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,3,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,3,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,3,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,3,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,3,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,3,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,3,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,3,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,3,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,3,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,3,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,3,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,3,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,3,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,3,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,3,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,3,insert_000_Modswitch,Modswitch,3,0,1,0.0,after X_in_mlp: M(0)
+mlp,3,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,3,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,3,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,3,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,3,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,4,X_in_mlp,Identity,4,4,1,0.0,X
+mlp,4,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,4,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,4,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,4,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,4,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,4,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,4,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,4,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,4,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,4,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,4,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,4,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,4,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,4,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,4,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,4,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,4,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,4,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,4,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,4,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,4,insert_000_Modswitch,Modswitch,4,0,1,0.0,after X_in_mlp: M(0)
+mlp,4,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,4,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,4,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,4,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,4,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,5,X_in_mlp,Identity,5,5,1,0.0,X
+mlp,5,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,5,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,5,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,5,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,5,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,5,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,5,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,5,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,5,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,5,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,5,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,5,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,5,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,5,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,5,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,5,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,5,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,5,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,5,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,5,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,5,insert_000_Modswitch,Modswitch,5,0,1,0.0,after X_in_mlp: M(0)
+mlp,5,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,5,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,5,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,5,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,5,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,6,X_in_mlp,Identity,6,6,1,0.0,X
+mlp,6,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,6,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,6,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,6,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,6,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,6,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,6,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,6,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,6,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,6,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,6,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,6,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,6,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,6,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,6,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,6,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,6,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,6,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,6,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,6,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,6,insert_000_Modswitch,Modswitch,6,0,1,0.0,after X_in_mlp: M(0)
+mlp,6,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,6,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,6,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,6,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,6,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,7,X_in_mlp,Identity,7,7,1,0.0,X
+mlp,7,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,7,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,7,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,7,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,7,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,7,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,7,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,7,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,7,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,7,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,7,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,7,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,7,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,7,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,7,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,7,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,7,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,7,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,7,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,7,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,7,insert_000_Modswitch,Modswitch,7,0,1,0.0,after X_in_mlp: M(0)
+mlp,7,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,7,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,7,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,7,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,7,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,8,X_in_mlp,Identity,8,8,1,0.0,X
+mlp,8,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,8,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,8,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,8,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,8,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,8,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,8,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,8,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,8,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,8,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,8,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,8,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,8,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,8,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,8,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,8,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,8,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,8,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,8,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,8,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,8,insert_000_Modswitch,Modswitch,8,0,1,0.0,after X_in_mlp: M(0)
+mlp,8,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,8,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,8,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,8,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,8,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,9,X_in_mlp,Identity,9,9,1,0.0,X
+mlp,9,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,9,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,9,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,9,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,9,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,9,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,9,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,9,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,9,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,9,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,9,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,9,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,9,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,9,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,9,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,9,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,9,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,9,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,9,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,9,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,9,insert_000_Modswitch,Modswitch,9,0,1,0.0,after X_in_mlp: M(0)
+mlp,9,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,9,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,9,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,9,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,9,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,10,X_in_mlp,Identity,10,10,1,0.0,X
+mlp,10,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,10,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,10,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,10,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,10,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,10,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,10,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,10,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,10,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,10,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,10,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,10,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,10,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,10,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,10,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,10,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,10,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,10,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,10,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,10,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,10,insert_000_Modswitch,Modswitch,10,0,1,0.0,after X_in_mlp: M(0)
+mlp,10,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,10,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,10,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,10,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,10,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,11,X_in_mlp,Identity,11,11,1,0.0,X
+mlp,11,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,11,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,11,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,11,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,11,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,11,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,11,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,11,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,11,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,11,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,11,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,11,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,11,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,11,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,11,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,11,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,11,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,11,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,11,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,11,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,11,insert_000_Modswitch,Modswitch,11,0,1,0.0,after X_in_mlp: M(0)
+mlp,11,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,11,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,11,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,11,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,11,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,12,X_in_mlp,Identity,12,12,1,0.0,X
+mlp,12,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,12,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,12,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,12,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,12,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,12,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,12,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,12,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,12,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,12,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,12,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,12,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,12,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,12,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,12,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,12,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,12,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,12,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,12,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,12,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,12,insert_000_Modswitch,Modswitch,12,0,1,0.0,after X_in_mlp: M(0)
+mlp,12,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,12,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,12,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,12,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,12,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,13,X_in_mlp,Identity,13,13,1,0.0,X
+mlp,13,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+mlp,13,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,13,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,13,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,13,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,13,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,13,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,13,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,13,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,13,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,13,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,13,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,13,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,13,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,13,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,13,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,13,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,13,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,13,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,13,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,13,insert_000_Modswitch,Modswitch,13,0,1,0.0,after X_in_mlp: M(0)
+mlp,13,insert_001_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+mlp,13,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,13,insert_003_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,13,insert_004_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,13,insert_005_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+mlp,14,X_in_mlp,Identity,14,14,1,0.0,X
+mlp,14,Conj_X_mlp,Conjugate,14,14,1,3.91,Conjugate X
+mlp,14,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+mlp,14,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+mlp,14,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+mlp,14,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+mlp,14,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+mlp,14,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+mlp,14,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+mlp,14,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+mlp,14,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+mlp,14,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+mlp,14,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+mlp,14,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+mlp,14,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+mlp,14,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+mlp,14,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+mlp,14,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+mlp,14,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+mlp,14,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+mlp,14,X_out_mlp,Identity,0,0,1,0.0,X
+mlp,14,insert_000_Modswitch,Modswitch,14,0,1,0.0,after X_in_mlp: M(0)
+mlp,14,insert_001_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+mlp,14,insert_002_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+mlp,14,insert_003_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+mlp,14,insert_004_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+attn,0,X_in_attn,Identity,0,0,1,0.0,X
+attn,0,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,0,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,0,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,0,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,0,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,0,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,0,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,0,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,0,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,0,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,0,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,0,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,0,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,0,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,0,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,0,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,0,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,0,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,0,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,0,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,0,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,0,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,0,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,0,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,0,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,0,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,0,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,0,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,0,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,0,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,0,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,0,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,0,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,0,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,0,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,0,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,0,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,0,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,0,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,0,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,0,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,0,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,0,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,0,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,0,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,0,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,0,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,0,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,0,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,0,X_out_attn,Identity,0,0,1,0.0,X
+attn,0,insert_000_Bootstrap1,Bootstrap1,0,14,4,4160.6,after X_in_attn: B1
+attn,0,insert_001_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: B1 / M(6)
+attn,0,insert_002_Modswitch,Modswitch,14,4,1,0.0,after X_in_attn: B1 / M(4)
+attn,0,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,0,insert_004_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,0,insert_005_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,0,insert_006_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,0,insert_007_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,0,insert_008_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,0,insert_009_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,0,insert_010_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,0,insert_011_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,0,insert_012_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,0,insert_013_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,0,insert_014_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,0,insert_015_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,0,insert_016_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,0,insert_017_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,0,insert_018_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,0,insert_019_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,0,insert_020_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,1,X_in_attn,Identity,1,1,1,0.0,X
+attn,1,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,1,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,1,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,1,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,1,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,1,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,1,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,1,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,1,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,1,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,1,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,1,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,1,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,1,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,1,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,1,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,1,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,1,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,1,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,1,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,1,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,1,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,1,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,1,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,1,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,1,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,1,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,1,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,1,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,1,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,1,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,1,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,1,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,1,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,1,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,1,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,1,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,1,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,1,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,1,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,1,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,1,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,1,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,1,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,1,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,1,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,1,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,1,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,1,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,1,X_out_attn,Identity,0,0,1,0.0,X
+attn,1,insert_000_Bootstrap1,Bootstrap1,1,14,4,4160.6,after X_in_attn: B1
+attn,1,insert_001_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: B1 / M(6)
+attn,1,insert_002_Modswitch,Modswitch,14,4,1,0.0,after X_in_attn: B1 / M(4)
+attn,1,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,1,insert_004_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,1,insert_005_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,1,insert_006_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,1,insert_007_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,1,insert_008_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,1,insert_009_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,1,insert_010_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,1,insert_011_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,1,insert_012_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,1,insert_013_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,1,insert_014_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,1,insert_015_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,1,insert_016_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,1,insert_017_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,1,insert_018_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,1,insert_019_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,1,insert_020_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,2,X_in_attn,Identity,2,2,1,0.0,X
+attn,2,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,2,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,2,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,2,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,2,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,2,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,2,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,2,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,2,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,2,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,2,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,2,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,2,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,2,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,2,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,2,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,2,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,2,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,2,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,2,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,2,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,2,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,2,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,2,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,2,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,2,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,2,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,2,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,2,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,2,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,2,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,2,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,2,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,2,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,2,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,2,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,2,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,2,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,2,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,2,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,2,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,2,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,2,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,2,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,2,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,2,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,2,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,2,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,2,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,2,X_out_attn,Identity,0,0,1,0.0,X
+attn,2,insert_000_Bootstrap1,Bootstrap1,2,14,4,4160.6,after X_in_attn: B1
+attn,2,insert_001_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: B1 / M(6)
+attn,2,insert_002_Modswitch,Modswitch,14,4,1,0.0,after X_in_attn: B1 / M(4)
+attn,2,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,2,insert_004_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,2,insert_005_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,2,insert_006_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,2,insert_007_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,2,insert_008_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,2,insert_009_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,2,insert_010_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,2,insert_011_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,2,insert_012_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,2,insert_013_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,2,insert_014_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,2,insert_015_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,2,insert_016_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,2,insert_017_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,2,insert_018_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,2,insert_019_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,2,insert_020_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,3,X_in_attn,Identity,3,3,1,0.0,X
+attn,3,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,3,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,3,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,3,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,3,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,3,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,3,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,3,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,3,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,3,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,3,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,3,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,3,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,3,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,3,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,3,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,3,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,3,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,3,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,3,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,3,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,3,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,3,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,3,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,3,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,3,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,3,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,3,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,3,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,3,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,3,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,3,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,3,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,3,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,3,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,3,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,3,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,3,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,3,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,3,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,3,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,3,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,3,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,3,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,3,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,3,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,3,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,3,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,3,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,3,X_out_attn,Identity,0,0,1,0.0,X
+attn,3,insert_000_Bootstrap1,Bootstrap1,3,14,4,4160.6,after X_in_attn: B1
+attn,3,insert_001_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: B1 / M(6)
+attn,3,insert_002_Modswitch,Modswitch,14,4,1,0.0,after X_in_attn: B1 / M(4)
+attn,3,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,3,insert_004_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,3,insert_005_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,3,insert_006_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,3,insert_007_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,3,insert_008_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,3,insert_009_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,3,insert_010_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,3,insert_011_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,3,insert_012_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,3,insert_013_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,3,insert_014_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,3,insert_015_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,3,insert_016_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,3,insert_017_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,3,insert_018_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,3,insert_019_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,3,insert_020_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,4,X_in_attn,Identity,4,4,1,0.0,X
+attn,4,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,4,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,4,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,4,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,4,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,4,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,4,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,4,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,4,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,4,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,4,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,4,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,4,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,4,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,4,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,4,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,4,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,4,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,4,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,4,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,4,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,4,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,4,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,4,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,4,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,4,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,4,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,4,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,4,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,4,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,4,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,4,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,4,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,4,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,4,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,4,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,4,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,4,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,4,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,4,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,4,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,4,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,4,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,4,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,4,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,4,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,4,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,4,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,4,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,4,X_out_attn,Identity,0,0,1,0.0,X
+attn,4,insert_000_Bootstrap1,Bootstrap1,4,14,4,4160.6,after X_in_attn: B1
+attn,4,insert_001_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: B1 / M(6)
+attn,4,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,4,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,4,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,4,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,4,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,4,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,4,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,4,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,4,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,4,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,4,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,4,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,4,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,4,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,4,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,4,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,4,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,4,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,5,X_in_attn,Identity,5,5,1,0.0,X
+attn,5,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,5,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,5,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,5,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,5,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,5,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,5,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,5,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,5,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,5,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,5,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,5,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,5,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,5,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,5,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,5,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,5,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,5,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,5,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,5,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,5,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,5,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,5,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,5,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,5,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,5,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,5,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,5,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,5,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,5,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,5,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,5,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,5,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,5,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,5,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,5,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,5,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,5,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,5,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,5,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,5,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,5,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,5,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,5,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,5,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,5,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,5,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,5,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,5,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,5,X_out_attn,Identity,0,0,1,0.0,X
+attn,5,insert_000_Bootstrap1,Bootstrap1,5,14,4,4160.6,after X_in_attn: B1
+attn,5,insert_001_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: B1 / M(6)
+attn,5,insert_002_Modswitch,Modswitch,5,4,1,0.0,after X_in_attn: M(4)
+attn,5,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,5,insert_004_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,5,insert_005_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,5,insert_006_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,5,insert_007_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,5,insert_008_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,5,insert_009_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,5,insert_010_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,5,insert_011_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,5,insert_012_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,5,insert_013_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,5,insert_014_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,5,insert_015_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,5,insert_016_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,5,insert_017_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,5,insert_018_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,5,insert_019_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,5,insert_020_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,6,X_in_attn,Identity,6,6,1,0.0,X
+attn,6,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,6,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,6,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,6,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,6,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,6,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,6,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,6,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,6,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,6,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,6,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,6,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,6,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,6,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,6,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,6,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,6,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,6,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,6,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,6,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,6,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,6,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,6,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,6,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,6,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,6,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,6,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,6,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,6,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,6,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,6,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,6,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,6,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,6,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,6,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,6,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,6,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,6,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,6,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,6,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,6,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,6,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,6,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,6,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,6,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,6,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,6,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,6,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,6,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,6,X_out_attn,Identity,0,0,1,0.0,X
+attn,6,insert_000_Modswitch,Modswitch,6,4,1,0.0,after X_in_attn: M(4)
+attn,6,insert_001_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,6,insert_002_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,6,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,6,insert_004_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,6,insert_005_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,6,insert_006_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,6,insert_007_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,6,insert_008_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,6,insert_009_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,6,insert_010_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,6,insert_011_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,6,insert_012_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,6,insert_013_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,6,insert_014_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,6,insert_015_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,6,insert_016_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,6,insert_017_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,6,insert_018_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,7,X_in_attn,Identity,7,7,1,0.0,X
+attn,7,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,7,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,7,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,7,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,7,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,7,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,7,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,7,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,7,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,7,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,7,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,7,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,7,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,7,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,7,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,7,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,7,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,7,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,7,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,7,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,7,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,7,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,7,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,7,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,7,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,7,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,7,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,7,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,7,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,7,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,7,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,7,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,7,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,7,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,7,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,7,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,7,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,7,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,7,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,7,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,7,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,7,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,7,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,7,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,7,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,7,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,7,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,7,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,7,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,7,X_out_attn,Identity,0,0,1,0.0,X
+attn,7,insert_000_Modswitch,Modswitch,7,6,1,0.0,after X_in_attn: M(6)
+attn,7,insert_001_Modswitch,Modswitch,7,4,1,0.0,after X_in_attn: M(4)
+attn,7,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,7,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,7,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,7,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,7,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,7,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,7,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,7,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,7,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,7,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,7,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,7,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,7,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,7,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,7,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,7,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,7,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,7,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,8,X_in_attn,Identity,8,8,1,0.0,X
+attn,8,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,8,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,8,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,8,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,8,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,8,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,8,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,8,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,8,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,8,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,8,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,8,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,8,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,8,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,8,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,8,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,8,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,8,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,8,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,8,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,8,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,8,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,8,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,8,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,8,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,8,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,8,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,8,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,8,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,8,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,8,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,8,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,8,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,8,rotate_SV_attn,Rotate,14,14,1,0.0,Rotate SV
+attn,8,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,8,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,8,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,8,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,8,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,8,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,8,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,8,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,8,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,8,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,8,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,8,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,8,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,8,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,8,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,8,X_out_attn,Identity,0,0,1,0.0,X
+attn,8,insert_000_Modswitch,Modswitch,8,6,1,0.0,after X_in_attn: M(6)
+attn,8,insert_001_Modswitch,Modswitch,8,4,1,0.0,after X_in_attn: M(4)
+attn,8,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,8,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,8,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,8,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,8,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,8,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,8,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,8,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,8,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,8,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,8,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,8,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,8,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,8,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,8,insert_016_Modswitch,Modswitch,14,8,1,0.0,after rotate_SV_attn: M(8)
+attn,8,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,8,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,8,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,9,X_in_attn,Identity,9,9,1,0.0,X
+attn,9,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,9,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,9,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,9,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,9,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,9,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,9,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,9,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,9,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,9,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,9,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,9,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,9,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,9,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,9,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,9,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,9,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,9,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,9,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,9,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,9,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,9,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,9,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,9,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,9,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,9,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,9,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,9,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,9,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,9,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,9,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,9,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,9,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,9,rotate_SV_attn,Rotate,14,14,1,0.0,Rotate SV
+attn,9,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,9,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,9,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,9,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,9,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,9,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,9,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,9,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,9,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,9,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,9,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,9,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,9,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,9,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,9,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,9,X_out_attn,Identity,0,0,1,0.0,X
+attn,9,insert_000_Modswitch,Modswitch,9,6,1,0.0,after X_in_attn: M(6)
+attn,9,insert_001_Modswitch,Modswitch,9,4,1,0.0,after X_in_attn: M(4)
+attn,9,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,9,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,9,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,9,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,9,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,9,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,9,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,9,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,9,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,9,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,9,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,9,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,9,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,9,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,9,insert_016_Modswitch,Modswitch,14,8,1,0.0,after rotate_SV_attn: M(8)
+attn,9,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,9,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,9,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,10,X_in_attn,Identity,10,10,1,0.0,X
+attn,10,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,10,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,10,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,10,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,10,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,10,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,10,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,10,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,10,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,10,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,10,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,10,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,10,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,10,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,10,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,10,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,10,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,10,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,10,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,10,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,10,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,10,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,10,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,10,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,10,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,10,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,10,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,10,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,10,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,10,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,10,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,10,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,10,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,10,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,10,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,10,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,10,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,10,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,10,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,10,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,10,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,10,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,10,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,10,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,10,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,10,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,10,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,10,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,10,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,10,X_out_attn,Identity,0,0,1,0.0,X
+attn,10,insert_000_Modswitch,Modswitch,10,6,1,0.0,after X_in_attn: M(6)
+attn,10,insert_001_Modswitch,Modswitch,10,4,1,0.0,after X_in_attn: M(4)
+attn,10,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,10,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,10,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,10,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,10,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,10,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,10,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,10,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,10,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,10,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,10,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,10,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,10,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,10,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,10,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,10,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,10,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,10,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,11,X_in_attn,Identity,11,11,1,0.0,X
+attn,11,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,11,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,11,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,11,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,11,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,11,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,11,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,11,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,11,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,11,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,11,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,11,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,11,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,11,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,11,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,11,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,11,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,11,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,11,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,11,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,11,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,11,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,11,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,11,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,11,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,11,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,11,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,11,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,11,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,11,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,11,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,11,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,11,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,11,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,11,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,11,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,11,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,11,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,11,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,11,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,11,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,11,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,11,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,11,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,11,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,11,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,11,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,11,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,11,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,11,X_out_attn,Identity,0,0,1,0.0,X
+attn,11,insert_000_Modswitch,Modswitch,11,6,1,0.0,after X_in_attn: M(6)
+attn,11,insert_001_Modswitch,Modswitch,11,4,1,0.0,after X_in_attn: M(4)
+attn,11,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,11,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,11,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,11,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,11,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,11,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,11,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,11,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,11,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,11,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,11,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,11,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,11,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,11,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,11,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,11,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,11,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,11,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,12,X_in_attn,Identity,12,12,1,0.0,X
+attn,12,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,12,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,12,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,12,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,12,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,12,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,12,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,12,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,12,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,12,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,12,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,12,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,12,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,12,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,12,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,12,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,12,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,12,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,12,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,12,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,12,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,12,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,12,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,12,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,12,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,12,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,12,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,12,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,12,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,12,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,12,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,12,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,12,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,12,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,12,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,12,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,12,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,12,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,12,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,12,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,12,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,12,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,12,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,12,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,12,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,12,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,12,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,12,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,12,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,12,X_out_attn,Identity,0,0,1,0.0,X
+attn,12,insert_000_Modswitch,Modswitch,12,6,1,0.0,after X_in_attn: M(6)
+attn,12,insert_001_Modswitch,Modswitch,12,4,1,0.0,after X_in_attn: M(4)
+attn,12,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,12,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,12,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,12,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,12,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,12,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,12,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,12,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,12,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,12,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,12,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,12,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,12,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,12,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,12,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,12,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,12,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,12,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,13,X_in_attn,Identity,13,13,1,0.0,X
+attn,13,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,13,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,13,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,13,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,13,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,13,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,13,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,13,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,13,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,13,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,13,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,13,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,13,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,13,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,13,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,13,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,13,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,13,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,13,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,13,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,13,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,13,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,13,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,13,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,13,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,13,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,13,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,13,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,13,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,13,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,13,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,13,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,13,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,13,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,13,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,13,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,13,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,13,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,13,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,13,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,13,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,13,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,13,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,13,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,13,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,13,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,13,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,13,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,13,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,13,X_out_attn,Identity,0,0,1,0.0,X
+attn,13,insert_000_Modswitch,Modswitch,13,6,1,0.0,after X_in_attn: M(6)
+attn,13,insert_001_Modswitch,Modswitch,13,4,1,0.0,after X_in_attn: M(4)
+attn,13,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,13,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,13,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,13,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,13,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,13,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,13,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,13,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,13,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,13,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,13,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,13,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,13,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,13,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,13,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,13,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,13,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,13,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+attn,14,X_in_attn,Identity,14,14,1,0.0,X
+attn,14,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+attn,14,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+attn,14,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+attn,14,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+attn,14,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+attn,14,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+attn,14,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+attn,14,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+attn,14,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+attn,14,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+attn,14,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+attn,14,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+attn,14,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+attn,14,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+attn,14,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+attn,14,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+attn,14,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+attn,14,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+attn,14,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+attn,14,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+attn,14,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,14,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+attn,14,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+attn,14,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+attn,14,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+attn,14,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+attn,14,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+attn,14,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+attn,14,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+attn,14,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+attn,14,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+attn,14,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+attn,14,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+attn,14,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+attn,14,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+attn,14,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+attn,14,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+attn,14,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+attn,14,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+attn,14,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+attn,14,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+attn,14,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+attn,14,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+attn,14,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+attn,14,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+attn,14,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+attn,14,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+attn,14,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+attn,14,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+attn,14,X_out_attn,Identity,0,0,1,0.0,X
+attn,14,insert_000_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: M(6)
+attn,14,insert_001_Modswitch,Modswitch,14,4,1,0.0,after X_in_attn: M(4)
+attn,14,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+attn,14,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+attn,14,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+attn,14,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+attn,14,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+attn,14,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+attn,14,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+attn,14,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+attn,14,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+attn,14,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+attn,14,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+attn,14,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+attn,14,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+attn,14,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+attn,14,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+attn,14,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+attn,14,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+attn,14,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,0,X_in_attn,Identity,0,0,1,0.0,X
+combined,0,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,0,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,0,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,0,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,0,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,0,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,0,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,0,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,0,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,0,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,0,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,0,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,0,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,0,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,0,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,0,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,0,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,0,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,0,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,0,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,0,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,0,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,0,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,0,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,0,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,0,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,0,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,0,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,0,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,0,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,0,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,0,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,0,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,0,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,0,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,0,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,0,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,0,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,0,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,0,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,0,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,0,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,0,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,0,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,0,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,0,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,0,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,0,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,0,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,0,X_out_attn,Identity,0,0,1,0.0,X
+combined,0,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,0,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,0,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,0,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,0,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,0,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,0,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,0,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,0,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,0,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,0,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,0,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,0,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,0,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,0,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,0,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,0,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,0,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,0,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,0,X_out_mlp,Identity,0,0,1,0.0,X
+combined,0,insert_000_Bootstrap1,Bootstrap1,0,14,4,4160.6,after X_in_attn: B1
+combined,0,insert_001_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: B1 / M(6)
+combined,0,insert_002_Modswitch,Modswitch,14,4,1,0.0,after X_in_attn: B1 / M(4)
+combined,0,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,0,insert_004_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,0,insert_005_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,0,insert_006_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,0,insert_007_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,0,insert_008_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,0,insert_009_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,0,insert_010_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,0,insert_011_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,0,insert_012_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,0,insert_013_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,0,insert_014_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,0,insert_015_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,0,insert_016_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,0,insert_017_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,0,insert_018_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,0,insert_019_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,0,insert_020_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,0,insert_021_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,0,insert_022_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,0,insert_023_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,0,insert_024_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,0,insert_025_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,1,X_in_attn,Identity,1,1,1,0.0,X
+combined,1,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,1,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,1,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,1,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,1,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,1,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,1,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,1,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,1,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,1,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,1,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,1,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,1,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,1,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,1,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,1,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,1,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,1,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,1,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,1,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,1,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,1,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,1,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,1,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,1,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,1,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,1,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,1,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,1,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,1,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,1,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,1,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,1,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,1,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,1,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,1,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,1,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,1,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,1,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,1,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,1,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,1,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,1,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,1,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,1,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,1,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,1,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,1,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,1,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,1,X_out_attn,Identity,0,0,1,0.0,X
+combined,1,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,1,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,1,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,1,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,1,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,1,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,1,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,1,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,1,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,1,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,1,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,1,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,1,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,1,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,1,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,1,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,1,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,1,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,1,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,1,X_out_mlp,Identity,0,0,1,0.0,X
+combined,1,insert_000_Bootstrap1,Bootstrap1,1,14,4,4160.6,after X_in_attn: B1
+combined,1,insert_001_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: B1 / M(6)
+combined,1,insert_002_Modswitch,Modswitch,14,4,1,0.0,after X_in_attn: B1 / M(4)
+combined,1,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,1,insert_004_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,1,insert_005_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,1,insert_006_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,1,insert_007_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,1,insert_008_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,1,insert_009_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,1,insert_010_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,1,insert_011_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,1,insert_012_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,1,insert_013_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,1,insert_014_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,1,insert_015_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,1,insert_016_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,1,insert_017_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,1,insert_018_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,1,insert_019_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,1,insert_020_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,1,insert_021_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,1,insert_022_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,1,insert_023_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,1,insert_024_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,1,insert_025_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,2,X_in_attn,Identity,2,2,1,0.0,X
+combined,2,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,2,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,2,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,2,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,2,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,2,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,2,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,2,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,2,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,2,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,2,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,2,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,2,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,2,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,2,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,2,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,2,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,2,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,2,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,2,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,2,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,2,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,2,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,2,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,2,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,2,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,2,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,2,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,2,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,2,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,2,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,2,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,2,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,2,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,2,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,2,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,2,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,2,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,2,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,2,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,2,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,2,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,2,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,2,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,2,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,2,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,2,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,2,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,2,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,2,X_out_attn,Identity,0,0,1,0.0,X
+combined,2,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,2,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,2,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,2,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,2,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,2,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,2,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,2,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,2,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,2,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,2,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,2,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,2,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,2,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,2,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,2,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,2,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,2,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,2,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,2,X_out_mlp,Identity,0,0,1,0.0,X
+combined,2,insert_000_Bootstrap1,Bootstrap1,2,14,4,4160.6,after X_in_attn: B1
+combined,2,insert_001_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: B1 / M(6)
+combined,2,insert_002_Modswitch,Modswitch,14,4,1,0.0,after X_in_attn: B1 / M(4)
+combined,2,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,2,insert_004_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,2,insert_005_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,2,insert_006_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,2,insert_007_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,2,insert_008_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,2,insert_009_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,2,insert_010_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,2,insert_011_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,2,insert_012_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,2,insert_013_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,2,insert_014_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,2,insert_015_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,2,insert_016_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,2,insert_017_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,2,insert_018_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,2,insert_019_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,2,insert_020_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,2,insert_021_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,2,insert_022_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,2,insert_023_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,2,insert_024_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,2,insert_025_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,3,X_in_attn,Identity,3,3,1,0.0,X
+combined,3,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,3,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,3,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,3,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,3,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,3,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,3,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,3,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,3,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,3,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,3,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,3,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,3,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,3,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,3,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,3,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,3,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,3,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,3,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,3,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,3,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,3,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,3,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,3,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,3,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,3,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,3,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,3,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,3,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,3,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,3,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,3,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,3,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,3,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,3,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,3,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,3,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,3,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,3,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,3,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,3,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,3,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,3,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,3,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,3,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,3,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,3,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,3,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,3,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,3,X_out_attn,Identity,0,0,1,0.0,X
+combined,3,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,3,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,3,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,3,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,3,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,3,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,3,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,3,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,3,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,3,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,3,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,3,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,3,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,3,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,3,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,3,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,3,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,3,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,3,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,3,X_out_mlp,Identity,0,0,1,0.0,X
+combined,3,insert_000_Bootstrap1,Bootstrap1,3,14,4,4160.6,after X_in_attn: B1
+combined,3,insert_001_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: B1 / M(6)
+combined,3,insert_002_Modswitch,Modswitch,14,4,1,0.0,after X_in_attn: B1 / M(4)
+combined,3,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,3,insert_004_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,3,insert_005_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,3,insert_006_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,3,insert_007_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,3,insert_008_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,3,insert_009_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,3,insert_010_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,3,insert_011_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,3,insert_012_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,3,insert_013_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,3,insert_014_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,3,insert_015_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,3,insert_016_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,3,insert_017_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,3,insert_018_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,3,insert_019_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,3,insert_020_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,3,insert_021_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,3,insert_022_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,3,insert_023_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,3,insert_024_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,3,insert_025_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,4,X_in_attn,Identity,4,4,1,0.0,X
+combined,4,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,4,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,4,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,4,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,4,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,4,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,4,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,4,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,4,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,4,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,4,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,4,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,4,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,4,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,4,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,4,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,4,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,4,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,4,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,4,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,4,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,4,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,4,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,4,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,4,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,4,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,4,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,4,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,4,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,4,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,4,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,4,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,4,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,4,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,4,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,4,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,4,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,4,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,4,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,4,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,4,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,4,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,4,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,4,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,4,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,4,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,4,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,4,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,4,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,4,X_out_attn,Identity,0,0,1,0.0,X
+combined,4,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,4,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,4,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,4,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,4,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,4,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,4,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,4,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,4,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,4,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,4,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,4,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,4,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,4,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,4,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,4,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,4,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,4,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,4,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,4,X_out_mlp,Identity,0,0,1,0.0,X
+combined,4,insert_000_Bootstrap1,Bootstrap1,4,14,4,4160.6,after X_in_attn: B1
+combined,4,insert_001_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: B1 / M(6)
+combined,4,insert_002_Modswitch,Modswitch,14,4,1,0.0,after X_in_attn: B1 / M(4)
+combined,4,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,4,insert_004_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,4,insert_005_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,4,insert_006_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,4,insert_007_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,4,insert_008_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,4,insert_009_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,4,insert_010_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,4,insert_011_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,4,insert_012_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,4,insert_013_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,4,insert_014_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,4,insert_015_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,4,insert_016_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,4,insert_017_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,4,insert_018_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,4,insert_019_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,4,insert_020_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,4,insert_021_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,4,insert_022_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,4,insert_023_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,4,insert_024_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,4,insert_025_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,5,X_in_attn,Identity,5,5,1,0.0,X
+combined,5,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,5,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,5,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,5,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,5,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,5,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,5,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,5,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,5,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,5,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,5,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,5,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,5,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,5,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,5,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,5,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,5,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,5,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,5,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,5,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,5,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,5,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,5,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,5,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,5,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,5,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,5,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,5,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,5,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,5,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,5,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,5,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,5,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,5,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,5,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,5,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,5,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,5,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,5,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,5,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,5,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,5,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,5,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,5,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,5,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,5,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,5,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,5,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,5,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,5,X_out_attn,Identity,0,0,1,0.0,X
+combined,5,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,5,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,5,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,5,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,5,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,5,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,5,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,5,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,5,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,5,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,5,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,5,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,5,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,5,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,5,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,5,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,5,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,5,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,5,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,5,X_out_mlp,Identity,0,0,1,0.0,X
+combined,5,insert_000_Bootstrap1,Bootstrap1,5,14,4,4160.6,after X_in_attn: B1
+combined,5,insert_001_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: B1 / M(6)
+combined,5,insert_002_Modswitch,Modswitch,5,4,1,0.0,after X_in_attn: M(4)
+combined,5,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,5,insert_004_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,5,insert_005_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,5,insert_006_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,5,insert_007_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,5,insert_008_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,5,insert_009_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,5,insert_010_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,5,insert_011_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,5,insert_012_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,5,insert_013_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,5,insert_014_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,5,insert_015_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,5,insert_016_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,5,insert_017_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,5,insert_018_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,5,insert_019_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,5,insert_020_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,5,insert_021_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,5,insert_022_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,5,insert_023_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,5,insert_024_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,5,insert_025_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,6,X_in_attn,Identity,6,6,1,0.0,X
+combined,6,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,6,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,6,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,6,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,6,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,6,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,6,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,6,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,6,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,6,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,6,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,6,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,6,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,6,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,6,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,6,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,6,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,6,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,6,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,6,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,6,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,6,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,6,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,6,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,6,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,6,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,6,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,6,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,6,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,6,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,6,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,6,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,6,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,6,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,6,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,6,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,6,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,6,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,6,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,6,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,6,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,6,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,6,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,6,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,6,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,6,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,6,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,6,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,6,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,6,X_out_attn,Identity,0,0,1,0.0,X
+combined,6,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,6,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,6,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,6,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,6,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,6,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,6,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,6,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,6,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,6,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,6,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,6,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,6,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,6,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,6,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,6,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,6,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,6,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,6,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,6,X_out_mlp,Identity,0,0,1,0.0,X
+combined,6,insert_000_Modswitch,Modswitch,6,4,1,0.0,after X_in_attn: M(4)
+combined,6,insert_001_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,6,insert_002_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,6,insert_003_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,6,insert_004_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,6,insert_005_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,6,insert_006_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,6,insert_007_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,6,insert_008_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,6,insert_009_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,6,insert_010_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,6,insert_011_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,6,insert_012_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,6,insert_013_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,6,insert_014_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,6,insert_015_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,6,insert_016_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,6,insert_017_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,6,insert_018_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,6,insert_019_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,6,insert_020_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,6,insert_021_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,6,insert_022_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,6,insert_023_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,7,X_in_attn,Identity,7,7,1,0.0,X
+combined,7,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,7,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,7,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,7,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,7,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,7,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,7,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,7,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,7,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,7,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,7,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,7,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,7,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,7,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,7,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,7,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,7,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,7,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,7,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,7,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,7,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,7,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,7,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,7,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,7,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,7,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,7,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,7,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,7,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,7,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,7,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,7,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,7,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,7,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,7,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,7,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,7,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,7,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,7,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,7,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,7,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,7,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,7,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,7,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,7,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,7,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,7,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,7,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,7,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,7,X_out_attn,Identity,0,0,1,0.0,X
+combined,7,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,7,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,7,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,7,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,7,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,7,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,7,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,7,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,7,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,7,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,7,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,7,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,7,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,7,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,7,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,7,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,7,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,7,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,7,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,7,X_out_mlp,Identity,0,0,1,0.0,X
+combined,7,insert_000_Modswitch,Modswitch,7,6,1,0.0,after X_in_attn: M(6)
+combined,7,insert_001_Modswitch,Modswitch,7,4,1,0.0,after X_in_attn: M(4)
+combined,7,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,7,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,7,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,7,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,7,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,7,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,7,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,7,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,7,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,7,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,7,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,7,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,7,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,7,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,7,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,7,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,7,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,7,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,7,insert_020_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,7,insert_021_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,7,insert_022_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,7,insert_023_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,7,insert_024_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,8,X_in_attn,Identity,8,8,1,0.0,X
+combined,8,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,8,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,8,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,8,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,8,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,8,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,8,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,8,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,8,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,8,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,8,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,8,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,8,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,8,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,8,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,8,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,8,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,8,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,8,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,8,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,8,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,8,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,8,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,8,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,8,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,8,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,8,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,8,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,8,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,8,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,8,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,8,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,8,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,8,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,8,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,8,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,8,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,8,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,8,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,8,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,8,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,8,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,8,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,8,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,8,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,8,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,8,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,8,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,8,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,8,X_out_attn,Identity,0,0,1,0.0,X
+combined,8,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,8,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,8,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,8,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,8,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,8,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,8,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,8,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,8,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,8,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,8,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,8,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,8,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,8,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,8,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,8,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,8,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,8,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,8,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,8,X_out_mlp,Identity,0,0,1,0.0,X
+combined,8,insert_000_Modswitch,Modswitch,8,6,1,0.0,after X_in_attn: M(6)
+combined,8,insert_001_Modswitch,Modswitch,8,4,1,0.0,after X_in_attn: M(4)
+combined,8,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,8,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,8,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,8,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,8,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,8,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,8,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,8,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,8,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,8,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,8,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,8,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,8,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,8,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,8,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,8,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,8,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,8,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,8,insert_020_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,8,insert_021_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,8,insert_022_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,8,insert_023_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,8,insert_024_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,9,X_in_attn,Identity,9,9,1,0.0,X
+combined,9,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,9,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,9,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,9,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,9,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,9,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,9,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,9,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,9,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,9,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,9,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,9,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,9,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,9,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,9,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,9,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,9,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,9,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,9,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,9,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,9,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,9,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,9,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,9,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,9,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,9,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,9,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,9,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,9,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,9,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,9,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,9,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,9,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,9,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,9,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,9,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,9,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,9,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,9,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,9,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,9,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,9,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,9,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,9,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,9,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,9,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,9,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,9,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,9,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,9,X_out_attn,Identity,0,0,1,0.0,X
+combined,9,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,9,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,9,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,9,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,9,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,9,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,9,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,9,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,9,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,9,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,9,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,9,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,9,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,9,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,9,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,9,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,9,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,9,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,9,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,9,X_out_mlp,Identity,0,0,1,0.0,X
+combined,9,insert_000_Modswitch,Modswitch,9,6,1,0.0,after X_in_attn: M(6)
+combined,9,insert_001_Modswitch,Modswitch,9,4,1,0.0,after X_in_attn: M(4)
+combined,9,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,9,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,9,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,9,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,9,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,9,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,9,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,9,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,9,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,9,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,9,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,9,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,9,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,9,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,9,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,9,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,9,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,9,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,9,insert_020_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,9,insert_021_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,9,insert_022_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,9,insert_023_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,9,insert_024_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,10,X_in_attn,Identity,10,10,1,0.0,X
+combined,10,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,10,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,10,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,10,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,10,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,10,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,10,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,10,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,10,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,10,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,10,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,10,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,10,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,10,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,10,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,10,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,10,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,10,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,10,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,10,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,10,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,10,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,10,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,10,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,10,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,10,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,10,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,10,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,10,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,10,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,10,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,10,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,10,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,10,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,10,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,10,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,10,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,10,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,10,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,10,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,10,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,10,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,10,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,10,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,10,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,10,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,10,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,10,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,10,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,10,X_out_attn,Identity,0,0,1,0.0,X
+combined,10,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,10,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,10,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,10,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,10,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,10,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,10,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,10,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,10,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,10,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,10,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,10,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,10,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,10,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,10,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,10,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,10,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,10,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,10,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,10,X_out_mlp,Identity,0,0,1,0.0,X
+combined,10,insert_000_Modswitch,Modswitch,10,6,1,0.0,after X_in_attn: M(6)
+combined,10,insert_001_Modswitch,Modswitch,10,4,1,0.0,after X_in_attn: M(4)
+combined,10,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,10,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,10,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,10,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,10,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,10,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,10,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,10,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,10,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,10,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,10,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,10,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,10,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,10,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,10,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,10,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,10,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,10,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,10,insert_020_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,10,insert_021_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,10,insert_022_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,10,insert_023_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,10,insert_024_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,11,X_in_attn,Identity,11,11,1,0.0,X
+combined,11,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,11,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,11,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,11,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,11,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,11,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,11,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,11,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,11,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,11,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,11,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,11,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,11,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,11,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,11,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,11,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,11,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,11,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,11,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,11,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,11,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,11,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,11,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,11,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,11,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,11,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,11,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,11,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,11,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,11,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,11,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,11,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,11,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,11,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,11,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,11,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,11,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,11,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,11,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,11,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,11,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,11,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,11,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,11,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,11,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,11,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,11,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,11,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,11,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,11,X_out_attn,Identity,0,0,1,0.0,X
+combined,11,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,11,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,11,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,11,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,11,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,11,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,11,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,11,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,11,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,11,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,11,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,11,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,11,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,11,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,11,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,11,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,11,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,11,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,11,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,11,X_out_mlp,Identity,0,0,1,0.0,X
+combined,11,insert_000_Modswitch,Modswitch,11,6,1,0.0,after X_in_attn: M(6)
+combined,11,insert_001_Modswitch,Modswitch,11,4,1,0.0,after X_in_attn: M(4)
+combined,11,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,11,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,11,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,11,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,11,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,11,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,11,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,11,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,11,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,11,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,11,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,11,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,11,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,11,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,11,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,11,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,11,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,11,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,11,insert_020_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,11,insert_021_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,11,insert_022_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,11,insert_023_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,11,insert_024_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,12,X_in_attn,Identity,12,12,1,0.0,X
+combined,12,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,12,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,12,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,12,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,12,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,12,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,12,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,12,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,12,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,12,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,12,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,12,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,12,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,12,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,12,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,12,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,12,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,12,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,12,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,12,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,12,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,12,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,12,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,12,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,12,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,12,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,12,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,12,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,12,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,12,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,12,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,12,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,12,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,12,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,12,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,12,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,12,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,12,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,12,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,12,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,12,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,12,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,12,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,12,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,12,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,12,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,12,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,12,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,12,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,12,X_out_attn,Identity,0,0,1,0.0,X
+combined,12,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,12,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,12,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,12,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,12,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,12,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,12,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,12,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,12,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,12,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,12,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,12,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,12,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,12,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,12,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,12,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,12,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,12,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,12,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,12,X_out_mlp,Identity,0,0,1,0.0,X
+combined,12,insert_000_Modswitch,Modswitch,12,6,1,0.0,after X_in_attn: M(6)
+combined,12,insert_001_Modswitch,Modswitch,12,4,1,0.0,after X_in_attn: M(4)
+combined,12,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,12,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,12,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,12,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,12,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,12,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,12,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,12,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,12,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,12,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,12,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,12,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,12,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,12,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,12,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,12,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,12,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,12,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,12,insert_020_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,12,insert_021_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,12,insert_022_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,12,insert_023_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,12,insert_024_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,13,X_in_attn,Identity,13,13,1,0.0,X
+combined,13,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,13,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,13,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,13,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,13,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,13,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,13,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,13,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,13,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,13,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,13,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,13,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,13,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,13,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,13,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,13,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,13,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,13,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,13,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,13,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,13,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,13,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,13,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,13,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,13,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,13,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,13,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,13,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,13,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,13,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,13,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,13,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,13,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,13,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,13,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,13,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,13,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,13,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,13,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,13,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,13,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,13,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,13,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,13,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,13,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,13,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,13,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,13,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,13,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,13,X_out_attn,Identity,0,0,1,0.0,X
+combined,13,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,13,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,13,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,13,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,13,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,13,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,13,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,13,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,13,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,13,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,13,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,13,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,13,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,13,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,13,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,13,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,13,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,13,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,13,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,13,X_out_mlp,Identity,0,0,1,0.0,X
+combined,13,insert_000_Modswitch,Modswitch,13,6,1,0.0,after X_in_attn: M(6)
+combined,13,insert_001_Modswitch,Modswitch,13,4,1,0.0,after X_in_attn: M(4)
+combined,13,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,13,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,13,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,13,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,13,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,13,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,13,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,13,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,13,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,13,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,13,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,13,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,13,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,13,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,13,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,13,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,13,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,13,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,13,insert_020_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,13,insert_021_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,13,insert_022_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,13,insert_023_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,13,insert_024_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)
+combined,14,X_in_attn,Identity,14,14,1,0.0,X
+combined,14,Conj_back_X_attn,Conjugate back,6,6,1,5.619999999999999,Conjugate back X
+combined,14,X_div2_attn,Mul,6,5,1,0.817,X = X / 2
+combined,14,V_Wv_attn,PCMM1,4,2,1,3262.51,V = X · Wv
+combined,14,Conj_V_attn,Conjugate,2,2,1,1.99,Conjugate V
+combined,14,Q_Wq_attn,PCMM1,6,4,1,3994.91,Q = X · Wq
+combined,14,K_Wk_attn,PCMM1,6,4,1,3994.91,K = X · Wk
+combined,14,QK_mul_attn,CCMM1,4,0,1,1958.8200000000002,QK = Q · Kᵀ / √d
+combined,14,qk_div2_attn,Mul,7,6,1,0.8833,qk = QK / 2
+combined,14,qk_affine_attn,Mul,6,5,1,0.817,y = qk/2ᵏ & affine y
+combined,14,exp_y_attn,PolyEval1,5,0,1,257.4799999999999,"y = Exp(y), deg=15"
+combined,14,mask_y_attn,Mul,12,11,1,1.2147999999999999,y = mask · y
+combined,14,iter1_y_sq_attn,Mul,10,9,1,1.0822,Iter1: y²
+combined,14,iter1_sum_s_attn,Sum,9,9,1,4.06,Iter1: s = Σ(y²)
+combined,14,iter1_affine_s_attn,Mul,9,8,1,1.0159,Iter1: affine s
+combined,14,iter1_invsqrt_attn,PolyEval3,8,0,1,5317.53,"λ = Invsqrt(s), deg=127"
+combined,14,iter1_ylam_attn,Mul,11,10,1,1.1484999999999999,Iter1: y · λ
+combined,14,iter1_y_sq2_attn,Mul,10,9,1,1.0822,Iter1: y = (yλ)²
+combined,14,iter2_y_sq_attn,Mul,7,6,1,0.8833,Iter2: y²
+combined,14,iter2_sum_s_attn,Sum,6,6,1,4.06,Iter2: s = Σ(y²)
+combined,14,iter2_affine_s_attn,Mul,6,5,1,0.817,Iter2: affine s
+combined,14,iter2_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,14,iter2_ylam_attn,Mul,9,8,1,1.0159,Iter2: y · λ
+combined,14,iter2_y_sq2_attn,Mul,8,7,1,0.9496,Iter2: y = (yλ)²
+combined,14,iter3_y_sq_attn,Mul,7,6,1,0.8833,Iter3: y²
+combined,14,iter3_sum_s_attn,Sum,6,6,1,4.06,Iter3: s = Σ(y²)
+combined,14,iter3_affine_s_attn,Mul,6,5,1,0.817,Iter3: affine s
+combined,14,iter3_invsqrt_attn,PolyEval2,5,0,1,318.87000000000006,"λ = Invsqrt(s), deg=15"
+combined,14,iter3_ylam_attn,Mul,5,4,1,0.7507,Iter3: y · λ
+combined,14,iter3_S_attn,Mul,4,3,1,0.6844,Iter3: S = (yλ)²
+combined,14,conj_S_attn,Conjugate,3,3,1,2.15,Conjugate S
+combined,14,S_mask_attn,Mul,3,2,1,0.6181,S = mask · S
+combined,14,conj_back_S_attn,Conjugate back,2,2,1,3.2199999999999998,Conjugate back S
+combined,14,SV_mul_attn,CCMM2,2,0,1,1764.1799999999998,SV = S · V
+combined,14,rotate_SV_attn,Rotate,8,8,1,0.0,Rotate SV
+combined,14,x_SV_Wo_attn,PCMM2,8,6,1,3099.24,x = SV · Wo
+combined,14,x_mask_attn,Mul,6,5,1,0.817,x = mask · x
+combined,14,add_out_attn,Add,5,5,1,0.054900000000000004,x = x + X
+combined,14,x_mask2_attn,Mul,5,4,1,0.7507,x = mask · x
+combined,14,sum_mu_attn,Sum,4,4,1,4.06,μ = Σ(x)
+combined,14,mask_mu_attn,Mul,4,3,1,0.6844,μ = mask · μ
+combined,14,div_768_attn,Mul,3,2,1,0.6181,μ = μ / 768
+combined,14,add_z_attn,Add,2,2,1,0.044700000000000004,z = x − μ
+combined,14,mul_z_sq_attn,Mul,2,1,1,0.5518000000000001,y = z²
+combined,14,sum_y_attn,Sum,1,1,1,4.06,s_y = Σ(y)
+combined,14,mul_var_attn,Mul,1,0,1,0.48550000000000004,var = mask·s_y & affine var
+combined,14,invsqrt_var_attn,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,14,mask_lam_attn,Mul,2,1,1,0.5518000000000001,λ = Mask(λ)
+combined,14,mul_z_gamma_attn,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,14,mul_X_out_attn,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,14,X_out_attn,Identity,0,0,1,0.0,X
+combined,14,Conj_X_mlp,Conjugate,0,0,1,1.67,Conjugate X
+combined,14,Mul_mask_mlp,Mul,14,13,1,1.3474,X = mask · X
+combined,14,PCMM3_mlp,PCMM3,13,11,1,7342.040000000001,X = X · Wup
+combined,14,Mul_affine_mlp,Mul,11,10,1,1.1484999999999999,X = X·64 & affine X
+combined,14,GELU_mlp,PolyEval4,10,2,1,5914.759999999999,"X = GELU(X), deg=127"
+combined,14,PCMM4_mlp,PCMM4,2,0,1,2850.59,x = X · Wdo
+combined,14,Add_res_mlp,Add,0,0,1,0.0379,x = x + X
+combined,14,x_mask2_mlp,Mul,12,11,1,1.2147999999999999,x = mask · x
+combined,14,sum_mu_mlp,Sum,11,11,1,4.06,μ = Σ(x)
+combined,14,mask_mu_mlp,Mul,11,10,1,1.1484999999999999,μ = mask · μ
+combined,14,div_768_mlp,Mul,10,9,1,1.0822,μ = μ / 768
+combined,14,add_z_mlp,Add,9,9,1,0.0685,z = x − μ
+combined,14,mul_z_sq_mlp,Mul,9,8,1,1.0159,y = z²
+combined,14,sum_y_mlp,Sum,8,8,1,4.06,s_y = Σ(y)
+combined,14,mul_var_mlp,Mul,8,7,1,0.9496,var = mask·s_y & affine var
+combined,14,invsqrt_var_mlp,PolyEval2,7,2,1,610.05,"λ = Invsqrt(var), deg=15"
+combined,14,mask_lam_mlp,Mul,2,1,1,0.5518000000000001,λ = mask · λ
+combined,14,mul_z_gamma_mlp,Mul,2,1,1,0.5518000000000001,z = z · γ
+combined,14,mul_X_out_mlp,Mul,1,0,1,0.48550000000000004,X = z · λ
+combined,14,X_out_mlp,Identity,0,0,1,0.0,X
+combined,14,insert_000_Modswitch,Modswitch,14,6,1,0.0,after X_in_attn: M(6)
+combined,14,insert_001_Modswitch,Modswitch,14,4,1,0.0,after X_in_attn: M(4)
+combined,14,insert_002_Bootstrap2,Bootstrap2,0,13,4,5172.52,after QK_mul_attn: B2
+combined,14,insert_003_Modswitch,Modswitch,13,7,1,0.0,after QK_mul_attn: B2 / M(7)
+combined,14,insert_004_Bootstrap2,Bootstrap2,0,13,4,5172.52,after exp_y_attn: B2
+combined,14,insert_005_Modswitch,Modswitch,13,12,1,0.0,after exp_y_attn: B2 / M(12)
+combined,14,insert_006_Modswitch,Modswitch,11,10,1,0.0,after mask_y_attn: M(10)
+combined,14,insert_007_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter1_invsqrt_attn: B1
+combined,14,insert_008_Modswitch,Modswitch,14,11,1,0.0,after iter1_invsqrt_attn: B1 / M(11)
+combined,14,insert_009_Modswitch,Modswitch,9,7,1,0.0,after iter1_y_sq2_attn: M(7)
+combined,14,insert_010_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter2_invsqrt_attn: B1
+combined,14,insert_011_Modswitch,Modswitch,14,9,1,0.0,after iter2_invsqrt_attn: B1 / M(9)
+combined,14,insert_012_Modswitch,Modswitch,7,5,1,0.0,after iter2_y_sq2_attn: M(5)
+combined,14,insert_013_Bootstrap1,Bootstrap1,0,14,1,1040.15,after iter3_invsqrt_attn: B1
+combined,14,insert_014_Modswitch,Modswitch,14,5,1,0.0,after iter3_invsqrt_attn: B1 / M(5)
+combined,14,insert_015_Bootstrap1,Bootstrap1,0,14,2,2080.3,after SV_mul_attn: B1
+combined,14,insert_016_Modswitch,Modswitch,14,8,1,0.0,after SV_mul_attn: B1 / M(8)
+combined,14,insert_017_Modswitch,Modswitch,4,2,1,0.0,after x_mask2_attn: M(2)
+combined,14,insert_018_Bootstrap1,Bootstrap1,0,14,1,1040.15,after mul_var_attn: B1
+combined,14,insert_019_Modswitch,Modswitch,14,7,1,0.0,after mul_var_attn: B1 / M(7)
+combined,14,insert_020_Bootstrap1,Bootstrap1,0,14,4,4160.6,after Conj_X_mlp: B1
+combined,14,insert_021_Bootstrap2,Bootstrap2,0,13,4,5172.52,after Add_res_mlp: B2
+combined,14,insert_022_Modswitch,Modswitch,13,12,1,0.0,after Add_res_mlp: B2 / M(12)
+combined,14,insert_023_Modswitch,Modswitch,11,9,1,0.0,after x_mask2_mlp: M(9)
+combined,14,insert_024_Modswitch,Modswitch,9,2,1,0.0,after add_z_mlp: M(2)

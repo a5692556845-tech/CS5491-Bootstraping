@@ -1,0 +1,4 @@
+block,from_l_init,to_l_init,total_drop_ms,ordinary_drop_ms,bootstrap1_drop_ms,bootstrap2_drop_ms
+mlp,13,14,4158.360000000001,-2.2400000000016007,4160.6,0.0
+attn,5,6,4160.5999999999985,0.0,4160.5999999999985,0.0
+combined,5,6,4160.600000000006,0.0,4160.5999999999985,0.0

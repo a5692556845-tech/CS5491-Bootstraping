@@ -1,0 +1,14 @@
+{
+  "repository_url": "https://github.com/a5692556845-tech/CS5491-Bootstraping",
+  "remote_head_at_review": "655fcfbdde498e7824d92ea9378a5a0baf415468",
+  "remote_commit_date": "2026-11-20T14:54:09+08:00",
+  "remote_tags_at_head": [],
+  "missing_final_components": [
+    "audit_results.py",
+    "tests/test_audit.py",
+    "optimality_proof/prove_optimality.py"
+  ],
+  "final_submission_commit": null,
+  "status": "Historical pre-publication review of the old commit; final_submission supplies the missing components.",
+  "scope": "pre-publication review, not a statement that the final branch still lacks components"
+}

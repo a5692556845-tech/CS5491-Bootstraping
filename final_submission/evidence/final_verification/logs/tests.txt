@@ -1,0 +1,18 @@
+test_cost_decomposition_for_every_placement (test_audit.AuditTests.test_cost_decomposition_for_every_placement) ... ok
+test_delivered_formulation_cross_check (test_audit.AuditTests.test_delivered_formulation_cross_check) ... ok
+test_tabulated_model_against_six_chain_enumeration (test_audit.AuditTests.test_tabulated_model_against_six_chain_enumeration) ... ok
+test_all_baselines (test_solver.PlacementTests.test_all_baselines) ... ok
+test_b1_needed_for_level14 (test_solver.PlacementTests.test_b1_needed_for_level14) ... ok
+test_cnn_reference (test_solver.PlacementTests.test_cnn_reference) ... ok
+test_optimal_latency_monotone (test_solver.PlacementTests.test_optimal_latency_monotone) ... ok
+test_raw_and_bootstrapped_fanout (test_solver.PlacementTests.test_raw_and_bootstrapped_fanout) ... ok
+test_reject_cycle_nonlinear_missing_latency (test_solver.PlacementTests.test_reject_cycle_nonlinear_missing_latency) ... ok
+test_reject_inconsistent_ciphertext_fanout (test_solver.PlacementTests.test_reject_inconsistent_ciphertext_fanout) ... ok
+test_saved_required_instances (test_solver.PlacementTests.test_saved_required_instances) ... ok
+test_shared_bootstrap_once (test_solver.PlacementTests.test_shared_bootstrap_once) ... ok
+test_six_chain_exhaustive_oracle (test_solver.PlacementTests.test_six_chain_exhaustive_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.271s
+
+OK

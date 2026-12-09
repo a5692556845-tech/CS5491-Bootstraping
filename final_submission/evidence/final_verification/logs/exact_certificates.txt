@@ -1,0 +1,4 @@
+mlp 15/15 exact optimality checks PASS
+attn 15/15 exact optimality checks PASS
+combined 15/15 exact optimality checks PASS
+ALL 45 PASS; exact raw dual equalities: 45

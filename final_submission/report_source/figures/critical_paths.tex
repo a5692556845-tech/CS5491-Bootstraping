@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize,
+box/.style={draw=black!55,rounded corners=1mm,text width=29mm,minimum height=12mm,align=center,inner sep=.7mm},
+flow/.style={-{Stealth[length=1.6mm]},line width=.5pt}]
+\foreach \y/\lab in {73/{MLP, L=0},49/{MLP, L=14},23/{Attention, L=0},0/{Attention, L=14}} {
+\node[anchor=west] at (0,\y+9) {\lab}; }
+\node[box,fill=blue!5] (m1) at (17,73) {Conjugate\\0 → 0};
+\node[box,fill=teal!12] (m2) at (57,73) {B1 ×4\\0 → 14};
+\node[box,fill=blue!5] (m3) at (99,73) {Trunk\\14 → 0};
+\node[box,fill=teal!12] (m4) at (141,73) {Add; B2+M\\0 → 12};
+\node[box,fill=blue!5] (n1) at (17,49) {Conjugate\\14 → 14};
+\node[box,fill=blue!5] (n2) at (57,49) {Raw output\\14 → 14};
+\node[box,fill=blue!5] (n3) at (99,49) {Trunk\\14 → 0};
+\node[box,fill=teal!12] (n4) at (141,49) {Add; B2+M\\0 → 12};
+\node[box,fill=blue!5] (a1) at (17,23) {Input\\level 0};
+\node[box,fill=teal!12] (a2) at (57,23) {B1 ×4; M(6)\\0 → 6};
+\node[box,fill=blue!5] (a3) at (99,23) {Q/K PCMM1\\6 → 4};
+\node[box,fill=blue!5] (a4) at (141,23) {QK CCMM1\\4 → 0};
+\node[box,fill=blue!5] (b1) at (17,0) {Input\\level 14};
+\node[box,fill=blue!5] (b2) at (57,0) {M(6)\\14 → 6};
+\node[box,fill=blue!5] (b3) at (99,0) {Q/K PCMM1\\6 → 4};
+\node[box,fill=blue!5] (b4) at (141,0) {QK CCMM1\\4 → 0};
+\foreach \a/\b/\c/\d in {m1/m2/m3/m4,n1/n2/n3/n4,a1/a2/a3/a4,b1/b2/b3/b4} {
+\draw[flow] (\a)--(\b);\draw[flow] (\b)--(\c);\draw[flow] (\c)--(\d);}
+\end{tikzpicture}

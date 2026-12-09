@@ -1,0 +1,21 @@
+﻿operator,min_input_level,max_input_level,slope_ms,intercept_ms,unit
+PCMM1,2,14,366.1999999999998,1797.71,per module
+PCMM2,2,14,104.63999999999987,2262.12,per module
+PCMM3,2,14,443.1199999999999,1581.48,per module
+PCMM4,2,14,377.74000000000024,2095.11,per module
+CCMM1,4,14,529.58,-159.5,per module
+CCMM2,2,14,98.67000000000007,1566.84,per module
+PolyEval1,5,14,142.64,-455.72,per module
+PolyEval2,5,14,145.58999999999997,-409.08,per module
+PolyEval3,8,14,562.2699999999999,819.37,per module
+PolyEval4,8,14,460.3399999999999,1311.36,per module
+Mul,1,14,0.06630000000000003,0.4192,per module
+Add,0,14,0.0034000000000000002,0.0379,per module
+Conjugate,0,14,0.15999999999999992,1.67,per module
+Conjugate back,0,14,0.6000000000000001,2.02,per module
+Sum,0,14,0.0,4.06,per module
+Bootstrap1,0,14,0.0,1040.15,per ciphertext
+Bootstrap2,0,14,0.0,1293.13,per ciphertext pair
+Modswitch,0,14,0.0,0.0,per module
+Rotate,0,14,0.0,0.0,per module
+Identity,0,14,0.0,0.0,per module

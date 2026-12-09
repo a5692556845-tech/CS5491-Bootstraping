@@ -1,0 +1,75 @@
+mlp      L= 0 independent=26069.9524 ms gap=0 difference=0
+mlp      L= 1 independent=26069.9524 ms gap=0 difference=0
+mlp      L= 2 independent=26069.9524 ms gap=0 difference=0
+mlp      L= 3 independent=26069.9524 ms gap=0 difference=0
+mlp      L= 4 independent=26069.9524 ms gap=0 difference=0
+mlp      L= 5 independent=26069.9524 ms gap=0 difference=0
+mlp      L= 6 independent=26069.9524 ms gap=0 difference=0
+mlp      L= 7 independent=26069.9524 ms gap=0 difference=0
+mlp      L= 8 independent=26069.9524 ms gap=0 difference=0
+mlp      L= 9 independent=26069.9524 ms gap=0 difference=0
+mlp      L=10 independent=26069.9524 ms gap=0 difference=0
+mlp      L=11 independent=26069.9524 ms gap=0 difference=0
+mlp      L=12 independent=26069.9524 ms gap=0 difference=0
+mlp      L=13 independent=26069.9524 ms gap=0 difference=0
+mlp      L=14 independent=21911.5924 ms gap=0 difference=0
+attn     L= 0 independent=45698.2664 ms gap=0 difference=0
+attn     L= 1 independent=45698.2664 ms gap=0 difference=0
+attn     L= 2 independent=45698.2664 ms gap=0 difference=0
+attn     L= 3 independent=45698.2664 ms gap=0 difference=0
+attn     L= 4 independent=45698.2664 ms gap=0 difference=0
+attn     L= 5 independent=45698.2664 ms gap=0 difference=0
+attn     L= 6 independent=41537.6664 ms gap=0 difference=0
+attn     L= 7 independent=41537.6664 ms gap=0 difference=0
+attn     L= 8 independent=41537.6664 ms gap=0 difference=0
+attn     L= 9 independent=41537.6664 ms gap=0 difference=0
+attn     L=10 independent=41537.6664 ms gap=0 difference=0
+attn     L=11 independent=41537.6664 ms gap=0 difference=0
+attn     L=12 independent=41537.6664 ms gap=0 difference=0
+attn     L=13 independent=41537.6664 ms gap=0 difference=0
+attn     L=14 independent=41537.6664 ms gap=0 difference=0
+combined L= 0 independent=71768.2188 ms gap=0 difference=0
+combined L= 1 independent=71768.2188 ms gap=0 difference=0
+combined L= 2 independent=71768.2188 ms gap=0 difference=0
+combined L= 3 independent=71768.2188 ms gap=0 difference=0
+combined L= 4 independent=71768.2188 ms gap=0 difference=0
+combined L= 5 independent=71768.2188 ms gap=0 difference=0
+combined L= 6 independent=67607.6188 ms gap=0 difference=0
+combined L= 7 independent=67607.6188 ms gap=0 difference=0
+combined L= 8 independent=67607.6188 ms gap=0 difference=0
+combined L= 9 independent=67607.6188 ms gap=0 difference=0
+combined L=10 independent=67607.6188 ms gap=0 difference=0
+combined L=11 independent=67607.6188 ms gap=0 difference=0
+combined L=12 independent=67607.6188 ms gap=0 difference=0
+combined L=13 independent=67607.6188 ms gap=0 difference=0
+combined L=14 independent=67607.6188 ms gap=0 difference=0
+Checked 45 placements; found 3 discontinuities across the three blocks.
+[
+  {
+    "block": "mlp",
+    "from_l_init": 13,
+    "to_l_init": 14,
+    "total_drop_ms": 4158.360000000001,
+    "ordinary_drop_ms": -2.2400000000016007,
+    "bootstrap1_drop_ms": 4160.6,
+    "bootstrap2_drop_ms": 0.0
+  },
+  {
+    "block": "attn",
+    "from_l_init": 5,
+    "to_l_init": 6,
+    "total_drop_ms": 4160.5999999999985,
+    "ordinary_drop_ms": 0.0,
+    "bootstrap1_drop_ms": 4160.5999999999985,
+    "bootstrap2_drop_ms": 0.0
+  },
+  {
+    "block": "combined",
+    "from_l_init": 5,
+    "to_l_init": 6,
+    "total_drop_ms": 4160.600000000006,
+    "ordinary_drop_ms": 0.0,
+    "bootstrap1_drop_ms": 4160.5999999999985,
+    "bootstrap2_drop_ms": 0.0
+  }
+]

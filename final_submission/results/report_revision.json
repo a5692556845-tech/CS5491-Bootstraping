@@ -1,0 +1,19 @@
+{
+  "revision": "20 November 2026",
+  "course": "CS5491",
+  "reports": [
+    {
+      "file": "Milestone_Report.pdf",
+      "pages": 4,
+      "sha256": "81e12543207fe2e47b752e2298023754158f4ac3059da5170f2739e992cad20b"
+    }
+  ],
+  "font": "Times New Roman",
+  "font_size_pt": 12,
+  "margins_mm": 25,
+  "paper": "A4",
+  "line_spacing": "single (12 pt baseline spacing)",
+  "experiments_rerun_for_report_revision": false,
+  "saved_instances": 45,
+  "existing_test_methods": 13
+}

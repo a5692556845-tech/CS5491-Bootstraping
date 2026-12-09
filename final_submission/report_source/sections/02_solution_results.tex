@@ -1,0 +1,19 @@
+\section{From decisions to an executable placement}
+We construct a sparse MILP and call HiGHS through SciPy's \code{milp} interface [2,3]. HiGHS supplies the general MIP search; our implementation supplies the placement encoding, exact reduction and graph reconstruction. The model has O(|V|+|E|) variables and constraints, although this does not bound integer-search time.
+
+We check returned integrality, decode raw/B1/B2 routes and add Modswitch only where needed. Original operators are preserved. The official scorer must accept the graph, and its cost must agree with the MILP objective within 1e-5 ms. We save the solver status, lower bound and gap; a feasible time-limited incumbent alone is not an optimality certificate.
+
+\section{Benchmark results}
+The empty MLP has 21 nodes/23 edges, Attention 51/58, and the optional connected graph 71/81. We solve each at all 15 inputs, comparing with the official baseline at the same input. The limit is 120 s per case with \code{mip_rel_gap=0}. All 45 cases finish with optimal status, zero reported gap and a lower estimated cost than their baseline.
+
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Complete results grouped by equal-latency input ranges. L=\Linit; D is level-cost depth. B1/B2 count ciphertext/pair refreshes, not graph nodes.}
+\input{tables/results}
+\end{minipage}
+
+Total refresh count is B1+B2; budget is 14B1+13B2+L and utilization is D/budget. These expressions give the metrics for every input. The MLP baseline is 28129.6897+0.16L ms; Attention and connected baselines are 53558.1718 and 81688.8215 ms. Reductions are 7.32-22.11\%, 14.68-22.44\%, and 12.14-17.24\%, respectively.
+
+\begin{minipage}{\linewidth}\centering
+\input{figures/latency}
+\captionof{figure}{All 45 optimized latencies (solid) and matched official baselines (dashed). Values are model estimates, shown in seconds.}
+\end{minipage}

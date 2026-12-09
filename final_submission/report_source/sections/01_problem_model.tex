@@ -1,0 +1,31 @@
+\begin{center}
+\textbf{Shared-Producer MILP for Low-Latency Bootstrapping Placement}\\[3bp]
+CS5491 Final Project Report
+\end{center}
+Jinhong HUANG (72655957); Haoran CHEN (72655797); Qi ZHANG (72655379)
+
+\textbf{Abstract.} Bootstrapping restores levels in encrypted inference but can dominate its estimated cost. We formulate placement as a mixed-integer linear program (MILP), charging shared refreshes once and choosing operator working levels jointly. On all 30 required MLP/Attention instances and 15 optional connected instances, we obtain feasible placements with matching exact lower bounds. Estimated latency falls by 7.32-22.11\% for MLP and 14.68-22.44\% for Attention. The results also show why higher input levels produce plateaus and why fewer refreshes need not mean lower latency.
+
+\section{Problem and design choices}
+In the supplied Transformer DAGs [1], multiplication consumes levels and Bootstrap restores them. Fan-out makes placement a joint decision: several readers can share a single inserted operator, while residual inputs must have compatible levels. Ordinary operator costs also depend on their input levels. We therefore minimize the sum of ordinary and inserted costs, rather than the refresh count or the optimizer's running time.
+
+For each original edge, the allowed chain is empty, B1, B2, M(l), B1M(l), or B2M(l). Here B1/B2 mean Bootstrap1/2 and M(l) switches down to l. Equal nonempty prefixes from one producer are one paid node. We retain the handout's graphs, fitted latency functions and scorer, with \Lmax=14 and every integer \Linit=0-14. No output level is prescribed.
+
+\section{A compact formulation with shared refreshes}
+For node v, h(v) is its integer input level and d(v) its level cost. Require d(v) ≤ h(v) ≤ 14; source Identity nodes have h(v)=\Linit. All outgoing edges of producer u carry n(u) ciphertexts. Binary b1(u), b2(u) select a shared refresh; r(u,v)=1 selects refreshed delivery. B2 is disabled unless n(u) is 8 or 16.
+
+\eqline{b1(u)+b2(u) ≤ 1;\quad r(u,v) ≤ b1(u)+b2(u)}{1}
+\eqline{h(v) ≤ h(u)-d(u)+14r(u,v)}{2}
+\eqline{h(v)+b2(u)+r(u,v) ≤ 15}{3}
+
+When r=0, (2) requires enough raw output level. When r=1, raw delivery is relaxed; (3) permits at most 14 for B1 and 13 for B2. Free Modswitch then aligns each incoming edge to h(v). These constraints apply to every original edge, including residual paths.
+
+Let C(h)=∑\sub{v in V}[a(v)h(v)+c(v)] be the ordinary cost from the supplied affine functions. The objective in ms is:
+\eqline{min C(h)+∑\sub{u} n(u)[1040.15b1(u)+(1293.13/2)b2(u)]}{4}
+
+B1 costs 1040.15 ms per ciphertext; B2 costs 1293.13 ms per pair. Both accept levels 0-14. Constraint (1) preserves an optimum: if both types occur after u, B1 can replace every B2 route after free downward switching, so deleting B2 reduces cost. Conversely, every feasible model solution expands into the permitted chains. Together with free input alignment, this links the compact model to the original placement problem.
+
+\begin{minipage}{\linewidth}\centering
+\input{figures/pipeline}
+\captionof{figure}{Solve-and-check procedure. Shared prefixes are interned by producer and sequence; the reconstructed DAG is scored.}
+\end{minipage}

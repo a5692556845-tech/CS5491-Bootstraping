@@ -1,0 +1,62 @@
+{
+  "pages": 5,
+  "font_names": [
+    "/BZIVMZ+TimesNewRomanPSMT",
+    "/IHAIZV+TimesNewRomanPS-BoldMT",
+    "/IXFAWU+TimesNewRomanPS-ItalicMT"
+  ],
+  "font_sizes_pdf_pt": [
+    12.0
+  ],
+  "a4": true,
+  "all_text_times_new_roman": true,
+  "all_text_12pt": true,
+  "page_ink_bounds_pt": [
+    [
+      70.8421401977539,
+      70.86614990234375,
+      524.5020751953125,
+      767.324462890625
+    ],
+    [
+      70.8421401977539,
+      70.86614990234375,
+      524.4781494140625,
+      767.324462890625
+    ],
+    [
+      70.84213256835938,
+      70.73414611816406,
+      524.4901733398438,
+      767.3125
+    ],
+    [
+      70.8421401977539,
+      70.86614990234375,
+      524.5620727539062,
+      767.324462890625
+    ],
+    [
+      70.9381332397461,
+      70.73414611816406,
+      524.4547729492188,
+      767.3125
+    ]
+  ],
+  "commands_copy_correctly": true,
+  "all_authors_present": true,
+  "margins_mm": 25,
+  "single_line_spacing_pdf_pt": 12,
+  "all_text_inside_margins": true,
+  "pdf_sha256": "100801e681d828dad25e8bd4434cee2a712df13f8a635ad101a6a31caf6ce519",
+  "body_pages": 4,
+  "reference_pages": 1,
+  "all_five_pages_visually_reviewed": true,
+  "main_document": "main.tex",
+  "overleaf_compiler": "XeLaTeX",
+  "all_45_instances_reconfirmed": true,
+  "tests_passed": 13,
+  "exact_certificates_verified": 45,
+  "solver_implementation_changed": false,
+  "report_rewritten_for_final": true
+}

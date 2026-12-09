@@ -1,0 +1,16 @@
+{
+  "instances": 45,
+  "mandatory_instances": 30,
+  "optional_instances": 15,
+  "all_verified": true,
+  "exact_dual_equalities": 45,
+  "solver_needed_for_verification": false,
+  "unit": "0.0001 ms",
+  "source_sha256": {
+    "dag_builder.py": "47a63fd1698da64731f8b9e77067f3ef7e0889534c4e7659bb7fc113ce97acee",
+    "reference_solver.py": "d6c022b4ae2fa1395eaff474e1c850ba6c8870179049a5e7257a1c641eb694ec",
+    "optimized_solver.py": "058556e75fec0514f132353594034eda6e0644931c224523de334db661897585",
+    "prove_optimality.py": "5b6c8efa14766fffd354e81b1c1bc9897ec607dfd966c8b81d24fcf3a1af11e3"
+  },
+  "verified_with_lp_and_milp_calls_forbidden": true
+}

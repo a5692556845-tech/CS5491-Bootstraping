@@ -1,0 +1,15 @@
+{
+  "audit_date": "2026-12-09T13:20:43.571351+08:00",
+  "instances": 45,
+  "model": "tabulated node levels and per-edge delivery routes; both refresh types allowed",
+  "backend": "SciPy milp / HiGHS (also used by the compact model)",
+  "python": "3.14.7",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "max_absolute_difference_ms": 0.0,
+  "source_sha256": {
+    "solver.py": "d6c022b4ae2fa1395eaff474e1c850ba6c8870179049a5e7257a1c641eb694ec",
+    "audit_results.py": "f21522444b6d217c94d80fe4c2a0f897dada69d0a46743bdf0ca768280115045",
+    "dag_builder.py": "47a63fd1698da64731f8b9e77067f3ef7e0889534c4e7659bb7fc113ce97acee"
+  }
+}

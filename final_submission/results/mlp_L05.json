@@ -1,0 +1,653 @@
+{
+  "status": "optimal",
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "l_init": 5,
+  "l_max": 14,
+  "latency_ms": 26069.952400000002,
+  "lower_bound_ms": 26069.9524,
+  "mip_gap": 0.0,
+  "mip_nodes": 1,
+  "solve_seconds": 0.043710199999623,
+  "variables": 84,
+  "constraints": 89,
+  "b1": 4,
+  "b2": 4,
+  "bootstraps": 8,
+  "depth": 26,
+  "budget": 113,
+  "utilization": 0.23008849557522124,
+  "nodes": [
+    [
+      "X_in_mlp",
+      "Identity",
+      0,
+      "X"
+    ],
+    [
+      "Conj_X_mlp",
+      "Conjugate",
+      0,
+      "Conjugate X"
+    ],
+    [
+      "Mul_mask_mlp",
+      "Mul",
+      1,
+      "X = mask · X"
+    ],
+    [
+      "PCMM3_mlp",
+      "PCMM3",
+      2,
+      "X = X · Wup"
+    ],
+    [
+      "Mul_affine_mlp",
+      "Mul",
+      1,
+      "X = X·64 & affine X"
+    ],
+    [
+      "GELU_mlp",
+      "PolyEval4",
+      8,
+      "X = GELU(X), deg=127"
+    ],
+    [
+      "PCMM4_mlp",
+      "PCMM4",
+      2,
+      "x = X · Wdo"
+    ],
+    [
+      "Add_res_mlp",
+      "Add",
+      0,
+      "x = x + X"
+    ],
+    [
+      "x_mask2_mlp",
+      "Mul",
+      1,
+      "x = mask · x"
+    ],
+    [
+      "sum_mu_mlp",
+      "Sum",
+      0,
+      "μ = Σ(x)"
+    ],
+    [
+      "mask_mu_mlp",
+      "Mul",
+      1,
+      "μ = mask · μ"
+    ],
+    [
+      "div_768_mlp",
+      "Mul",
+      1,
+      "μ = μ / 768"
+    ],
+    [
+      "add_z_mlp",
+      "Add",
+      0,
+      "z = x − μ"
+    ],
+    [
+      "mul_z_sq_mlp",
+      "Mul",
+      1,
+      "y = z²"
+    ],
+    [
+      "sum_y_mlp",
+      "Sum",
+      0,
+      "s_y = Σ(y)"
+    ],
+    [
+      "mul_var_mlp",
+      "Mul",
+      1,
+      "var = mask·s_y & affine var"
+    ],
+    [
+      "invsqrt_var_mlp",
+      "PolyEval2",
+      5,
+      "λ = Invsqrt(var), deg=15"
+    ],
+    [
+      "mask_lam_mlp",
+      "Mul",
+      1,
+      "λ = mask · λ"
+    ],
+    [
+      "mul_z_gamma_mlp",
+      "Mul",
+      1,
+      "z = z · γ"
+    ],
+    [
+      "mul_X_out_mlp",
+      "Mul",
+      1,
+      "X = z · λ"
+    ],
+    [
+      "X_out_mlp",
+      "Identity",
+      0,
+      "X"
+    ],
+    [
+      "insert_000_Modswitch",
+      "Modswitch",
+      5,
+      "after X_in_mlp: M(0)"
+    ],
+    [
+      "insert_001_Bootstrap1",
+      "Bootstrap1",
+      0,
+      "after Conj_X_mlp: B1"
+    ],
+    [
+      "insert_002_Bootstrap2",
+      "Bootstrap2",
+      0,
+      "after Add_res_mlp: B2"
+    ],
+    [
+      "insert_003_Modswitch",
+      "Modswitch",
+      1,
+      "after Add_res_mlp: B2 / M(12)"
+    ],
+    [
+      "insert_004_Modswitch",
+      "Modswitch",
+      2,
+      "after x_mask2_mlp: M(9)"
+    ],
+    [
+      "insert_005_Modswitch",
+      "Modswitch",
+      7,
+      "after add_z_mlp: M(2)"
+    ]
+  ],
+  "edges": [
+    [
+      "X_in_mlp",
+      "insert_000_Modswitch",
+      8
+    ],
+    [
+      "insert_000_Modswitch",
+      "Conj_X_mlp",
+      8
+    ],
+    [
+      "Conj_X_mlp",
+      "insert_001_Bootstrap1",
+      4
+    ],
+    [
+      "insert_001_Bootstrap1",
+      "Mul_mask_mlp",
+      4
+    ],
+    [
+      "Mul_mask_mlp",
+      "PCMM3_mlp",
+      64
+    ],
+    [
+      "PCMM3_mlp",
+      "Mul_affine_mlp",
+      16
+    ],
+    [
+      "Mul_affine_mlp",
+      "GELU_mlp",
+      16
+    ],
+    [
+      "GELU_mlp",
+      "PCMM4_mlp",
+      16
+    ],
+    [
+      "PCMM4_mlp",
+      "Add_res_mlp",
+      8
+    ],
+    [
+      "insert_000_Modswitch",
+      "Add_res_mlp",
+      8
+    ],
+    [
+      "Add_res_mlp",
+      "insert_002_Bootstrap2",
+      8
+    ],
+    [
+      "insert_002_Bootstrap2",
+      "insert_003_Modswitch",
+      8
+    ],
+    [
+      "insert_003_Modswitch",
+      "x_mask2_mlp",
+      8
+    ],
+    [
+      "x_mask2_mlp",
+      "sum_mu_mlp",
+      8
+    ],
+    [
+      "x_mask2_mlp",
+      "insert_004_Modswitch",
+      8
+    ],
+    [
+      "insert_004_Modswitch",
+      "add_z_mlp",
+      8
+    ],
+    [
+      "sum_mu_mlp",
+      "mask_mu_mlp",
+      1
+    ],
+    [
+      "mask_mu_mlp",
+      "div_768_mlp",
+      1
+    ],
+    [
+      "div_768_mlp",
+      "add_z_mlp",
+      1
+    ],
+    [
+      "add_z_mlp",
+      "mul_z_sq_mlp",
+      8
+    ],
+    [
+      "add_z_mlp",
+      "insert_005_Modswitch",
+      8
+    ],
+    [
+      "insert_005_Modswitch",
+      "mul_z_gamma_mlp",
+      8
+    ],
+    [
+      "mul_z_sq_mlp",
+      "sum_y_mlp",
+      8
+    ],
+    [
+      "sum_y_mlp",
+      "mul_var_mlp",
+      1
+    ],
+    [
+      "mul_var_mlp",
+      "invsqrt_var_mlp",
+      1
+    ],
+    [
+      "invsqrt_var_mlp",
+      "mask_lam_mlp",
+      1
+    ],
+    [
+      "mask_lam_mlp",
+      "mul_X_out_mlp",
+      1
+    ],
+    [
+      "mul_z_gamma_mlp",
+      "mul_X_out_mlp",
+      8
+    ],
+    [
+      "mul_X_out_mlp",
+      "X_out_mlp",
+      8
+    ]
+  ],
+  "chains": [
+    {
+      "from": "X_in_mlp",
+      "to": "Conj_X_mlp",
+      "ct": 8,
+      "chain": [
+        "M(0)"
+      ],
+      "inserted_nodes": [
+        "insert_000_Modswitch"
+      ],
+      "delivered_level": 0
+    },
+    {
+      "from": "Conj_X_mlp",
+      "to": "Mul_mask_mlp",
+      "ct": 4,
+      "chain": [
+        "B1"
+      ],
+      "inserted_nodes": [
+        "insert_001_Bootstrap1"
+      ],
+      "delivered_level": 14
+    },
+    {
+      "from": "Mul_mask_mlp",
+      "to": "PCMM3_mlp",
+      "ct": 64,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 13
+    },
+    {
+      "from": "PCMM3_mlp",
+      "to": "Mul_affine_mlp",
+      "ct": 16,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 11
+    },
+    {
+      "from": "Mul_affine_mlp",
+      "to": "GELU_mlp",
+      "ct": 16,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 10
+    },
+    {
+      "from": "GELU_mlp",
+      "to": "PCMM4_mlp",
+      "ct": 16,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 2
+    },
+    {
+      "from": "PCMM4_mlp",
+      "to": "Add_res_mlp",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 0
+    },
+    {
+      "from": "X_in_mlp",
+      "to": "Add_res_mlp",
+      "ct": 8,
+      "chain": [
+        "M(0)"
+      ],
+      "inserted_nodes": [
+        "insert_000_Modswitch"
+      ],
+      "delivered_level": 0
+    },
+    {
+      "from": "Add_res_mlp",
+      "to": "x_mask2_mlp",
+      "ct": 8,
+      "chain": [
+        "B2",
+        "M(12)"
+      ],
+      "inserted_nodes": [
+        "insert_002_Bootstrap2",
+        "insert_003_Modswitch"
+      ],
+      "delivered_level": 12
+    },
+    {
+      "from": "x_mask2_mlp",
+      "to": "sum_mu_mlp",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 11
+    },
+    {
+      "from": "x_mask2_mlp",
+      "to": "add_z_mlp",
+      "ct": 8,
+      "chain": [
+        "M(9)"
+      ],
+      "inserted_nodes": [
+        "insert_004_Modswitch"
+      ],
+      "delivered_level": 9
+    },
+    {
+      "from": "sum_mu_mlp",
+      "to": "mask_mu_mlp",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 11
+    },
+    {
+      "from": "mask_mu_mlp",
+      "to": "div_768_mlp",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 10
+    },
+    {
+      "from": "div_768_mlp",
+      "to": "add_z_mlp",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 9
+    },
+    {
+      "from": "add_z_mlp",
+      "to": "mul_z_sq_mlp",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 9
+    },
+    {
+      "from": "add_z_mlp",
+      "to": "mul_z_gamma_mlp",
+      "ct": 8,
+      "chain": [
+        "M(2)"
+      ],
+      "inserted_nodes": [
+        "insert_005_Modswitch"
+      ],
+      "delivered_level": 2
+    },
+    {
+      "from": "mul_z_sq_mlp",
+      "to": "sum_y_mlp",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 8
+    },
+    {
+      "from": "sum_y_mlp",
+      "to": "mul_var_mlp",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 8
+    },
+    {
+      "from": "mul_var_mlp",
+      "to": "invsqrt_var_mlp",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 7
+    },
+    {
+      "from": "invsqrt_var_mlp",
+      "to": "mask_lam_mlp",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 2
+    },
+    {
+      "from": "mask_lam_mlp",
+      "to": "mul_X_out_mlp",
+      "ct": 1,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 1
+    },
+    {
+      "from": "mul_z_gamma_mlp",
+      "to": "mul_X_out_mlp",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 1
+    },
+    {
+      "from": "mul_X_out_mlp",
+      "to": "X_out_mlp",
+      "ct": 8,
+      "chain": [],
+      "inserted_nodes": [],
+      "delivered_level": 0
+    }
+  ],
+  "levels": {
+    "X_in_mlp": {
+      "in": 5,
+      "out": 5
+    },
+    "Conj_X_mlp": {
+      "in": 0,
+      "out": 0
+    },
+    "Mul_mask_mlp": {
+      "in": 14,
+      "out": 13
+    },
+    "PCMM3_mlp": {
+      "in": 13,
+      "out": 11
+    },
+    "Mul_affine_mlp": {
+      "in": 11,
+      "out": 10
+    },
+    "GELU_mlp": {
+      "in": 10,
+      "out": 2
+    },
+    "PCMM4_mlp": {
+      "in": 2,
+      "out": 0
+    },
+    "Add_res_mlp": {
+      "in": 0,
+      "out": 0
+    },
+    "x_mask2_mlp": {
+      "in": 12,
+      "out": 11
+    },
+    "sum_mu_mlp": {
+      "in": 11,
+      "out": 11
+    },
+    "mask_mu_mlp": {
+      "in": 11,
+      "out": 10
+    },
+    "div_768_mlp": {
+      "in": 10,
+      "out": 9
+    },
+    "add_z_mlp": {
+      "in": 9,
+      "out": 9
+    },
+    "mul_z_sq_mlp": {
+      "in": 9,
+      "out": 8
+    },
+    "sum_y_mlp": {
+      "in": 8,
+      "out": 8
+    },
+    "mul_var_mlp": {
+      "in": 8,
+      "out": 7
+    },
+    "invsqrt_var_mlp": {
+      "in": 7,
+      "out": 2
+    },
+    "mask_lam_mlp": {
+      "in": 2,
+      "out": 1
+    },
+    "mul_z_gamma_mlp": {
+      "in": 2,
+      "out": 1
+    },
+    "mul_X_out_mlp": {
+      "in": 1,
+      "out": 0
+    },
+    "X_out_mlp": {
+      "in": 0,
+      "out": 0
+    },
+    "insert_000_Modswitch": {
+      "in": 5,
+      "out": 0
+    },
+    "insert_001_Bootstrap1": {
+      "in": 0,
+      "out": 14
+    },
+    "insert_002_Bootstrap2": {
+      "in": 0,
+      "out": 13
+    },
+    "insert_003_Modswitch": {
+      "in": 13,
+      "out": 12
+    },
+    "insert_004_Modswitch": {
+      "in": 11,
+      "out": 9
+    },
+    "insert_005_Modswitch": {
+      "in": 9,
+      "out": 2
+    }
+  },
+  "block": "mlp"
+}

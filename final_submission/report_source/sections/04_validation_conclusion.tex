@@ -1,0 +1,30 @@
+\section{Correctness and optimality evidence}
+The exhaustive CNN reference gives 49.4955 ms with one refresh at \Linit=\Lmax=14, and 79.1979 ms with three at 10; both are reproduced. All-six-chain enumeration on ten tiny DAGs also matches. Thirteen tests pass, covering shared/raw fan-out, B2 eligibility, alignment and invalid-input rejection.
+
+We cross-check every optimum with a one-hot-level formulation allowing simultaneous B1/B2 and avoiding affine fitting, big-M inequalities and the dominance reduction. All 45 objectives agree. Both use HiGHS, so this checks the formulation rather than comparing independent solvers.
+
+We additionally verify exact rational lower bounds. A threshold LP encodes whether h(v) reaches each level. Every legal placement can be normalized as in Section 2 and mapped into this model without increasing cost; relaxing integrality therefore gives a lower bound on the original optimum. Rational dual-feasible multipliers certify that bound. A \code{Fraction}-based checker verifies the dual inequalities and a feasible placement without calling an optimizer. For all 45 instances, lower and upper bounds are exactly equal in units of 0.0001 ms:
+\eqline{LB ≤ f* ≤ U;\quad LB=U implies f*=U}{5}
+This certifies one globally optimal placement per tested instance under the stated decimal cost model, rather than enumerating all tied optimal placements.
+
+\section{Computation, limitations and reproducibility}
+We reran both formulations on a Windows 11 machine with an Intel Core i7-13650HX, Python 3.14.7, NumPy 2.5.3 and SciPy 1.18.1. Table 3 reports solver-call time for one sequential pass, with BLAS thread environment variables set to one. Medians are across the 15 input levels; these are not repeated-run uncertainty estimates. They exclude model construction, reconstruction and certificate checking.
+
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Model size (variables/constraints) and median solver-call time in seconds. Audit denotes the one-hot formulation.}
+\input{tables/runtime}
+\end{minipage}
+
+The compact encoding is smaller on every block. These small supplied graphs do not establish scalability to large networks. The exactness argument relies on free Modswitch, constant Bootstrap costs, eligible B2 tensors and the supplied affine operator costs. Encrypted execution, accuracy and measured hardware inference speedup are outside this evaluation.
+
+From the final code directory in repository [4], run these commands for the 30 required cases, 15 connected cases and verification:
+\begingroup\setlength{\parskip}{0pt}
+\command{python solver.py}
+\command{python solver.py --block combined}
+\command{python audit_results.py --independent}
+\command{python -m unittest discover -s tests -v}
+\command{python optimality_proof/prove_optimality.py --verify-only}
+\endgroup
+
+\section{Conclusion}
+Under the course model, shared-producer MILP yields certified minimum estimated latency for every required input and the optional connected graph. The main lessons are that working-level costs matter alongside refresh costs, improvements occur at discrete level thresholds, and block interfaces must be optimized consistently. The contribution is the problem-specific formulation and verified placement construction, with HiGHS providing the general optimization backend.

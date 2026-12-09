@@ -1,0 +1,18 @@
+\section{What actually reduces latency?}
+\begin{minipage}{\linewidth}\centering
+\input{figures/critical_paths}
+\captionof{figure}{Critical paths in optimal placements at inputs 0 and 14. Arrows within boxes give input → output levels. Trunk contains Mask, PCMM3, Affine, GELU and PCMM4. MLP retains B2 after the residual Add, followed by M(12). For Attention, only the Q/K path is shown; V receives M(4), and other branches remain in the full DAGs.}
+\end{minipage}
+
+\textbf{Input levels help at discrete thresholds.} The MLP trunk consumes 1+2+1+8+2=14 levels. Inputs 0-13 therefore use B1 after Conjugate; at 14, the trunk can use the raw output. Removing four B1 units saves 4160.60 ms. Conjugate now costs 2.24 ms more, giving a net decrease of 4158.36 ms. Attention's Q/K prefix consumes 2+4=6 levels, so its four-ciphertext input B1 disappears at input 6, saving 4160.60 ms. Free downward switching preserves the useful working levels beyond that threshold.
+
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Cost decomposition around the two thresholds (ms). Ordinary costs include all original operators.}
+\input{tables/decomposition}
+\end{minipage}
+
+\textbf{Refresh count alone is insufficient.} At low input levels, Attention uses 18 refresh units, compared with 17 in the baseline, yet costs less overall. The extra refresh enables cheaper working levels for ordinary operators. This is why jointly optimizing level-dependent computation and refresh placement matters.
+
+\textbf{Connected blocks have a different boundary condition.} At external input 14, adding the two standalone optima gives 63449.2588 ms, but the connected optimum is 67607.6188 ms. The standalone MLP assumes a fresh level-14 input; the selected Attention output is level 0. An extra front refresh is still needed by MLP. Independent optima cannot simply be added without checking that interface.
+
+Full MLP/Attention DAGs at inputs 0 and 14, including every inserted operator and edge level, are supplied in \code{figures/full_dags/}. Complete per-input placements are the companion code's \code{results/*.json}; the overview omits branches only for readability.

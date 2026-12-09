@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize,
+box/.style={draw=black!60,fill=blue!5,rounded corners=1mm,text width=27mm,minimum height=13mm,align=center,inner sep=1mm},
+flow/.style={-{Stealth[length=1.6mm]},line width=.5pt}]
+\node[box] (a) at (15,0) {Validate\\graph/costs};
+\node[box] (b) at (47,0) {Build sparse\\MILP};
+\node[box] (c) at (79,0) {HiGHS\\solve};
+\node[box] (d) at (111,0) {Decode and\\share nodes};
+\node[box] (e) at (143,0) {Official\\score/check};
+\draw[flow] (a)--(b);\draw[flow] (b)--(c);\draw[flow] (c)--(d);\draw[flow] (d)--(e);
+\end{tikzpicture}

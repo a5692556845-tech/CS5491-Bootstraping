@@ -1,0 +1,18 @@
+combined L= 0:   71768.2188 ms  B1=14 B2=12 optimal  saved=12.14%  0.278s
+combined L= 1:   71768.2188 ms  B1=14 B2=12 optimal  saved=12.14%  0.279s
+combined L= 2:   71768.2188 ms  B1=14 B2=12 optimal  saved=12.14%  0.231s
+combined L= 3:   71768.2188 ms  B1=14 B2=12 optimal  saved=12.14%  0.273s
+combined L= 4:   71768.2188 ms  B1=14 B2=12 optimal  saved=12.14%  0.344s
+combined L= 5:   71768.2188 ms  B1=14 B2=12 optimal  saved=12.14%  0.509s
+combined L= 6:   67607.6188 ms  B1=10 B2=12 optimal  saved=17.24%  0.389s
+combined L= 7:   67607.6188 ms  B1=10 B2=12 optimal  saved=17.24%  0.361s
+combined L= 8:   67607.6188 ms  B1=10 B2=12 optimal  saved=17.24%  0.313s
+combined L= 9:   67607.6188 ms  B1=10 B2=12 optimal  saved=17.24%  0.570s
+combined L=10:   67607.6188 ms  B1=10 B2=12 optimal  saved=17.24%  0.651s
+combined L=11:   67607.6188 ms  B1=10 B2=12 optimal  saved=17.24%  0.584s
+combined L=12:   67607.6188 ms  B1=10 B2=12 optimal  saved=17.24%  0.584s
+combined L=13:   67607.6188 ms  B1=10 B2=12 optimal  saved=17.24%  0.794s
+combined L=14:   67607.6188 ms  B1=10 B2=12 optimal  saved=17.24%  0.571s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();

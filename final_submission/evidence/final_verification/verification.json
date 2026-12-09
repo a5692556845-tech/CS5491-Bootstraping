@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-09",
+  "instances": 45,
+  "required": 30,
+  "optional": 15,
+  "all_objectives_match_saved": true,
+  "all_optimal_with_zero_reported_gap": true,
+  "tests_passed": 13,
+  "exact_certificates_verified": 45,
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.7",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "timing_protocol": "One sequential pass per formulation; no warm-up; solver-call times only; median across 15 input levels, not repeated timings.",
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "steps": [
+    {
+      "name": "compact_required",
+      "command": [
+        "C:\\software\\miniconda\\python.exe",
+        "solver.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 18.513681199983694
+    },
+    {
+      "name": "compact_connected",
+      "command": [
+        "C:\\software\\miniconda\\python.exe",
+        "solver.py",
+        "--block",
+        "combined"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 8.332339800021145
+    },
+    {
+      "name": "tabulated_audit",
+      "command": [
+        "C:\\software\\miniconda\\python.exe",
+        "audit_results.py",
+        "--independent"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 20.070662799989805
+    },
+    {
+      "name": "tests",
+      "command": [
+        "C:\\software\\miniconda\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.6112371999770403
+    },
+    {
+      "name": "exact_certificates",
+      "command": [
+        "C:\\software\\miniconda\\python.exe",
+        "optimality_proof/prove_optimality.py",
+        "--verify-only"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.268617899972014
+    }
+  ],
+  "source_sha256": {
+    "solver.py": "d6c022b4ae2fa1395eaff474e1c850ba6c8870179049a5e7257a1c641eb694ec",
+    "dag_builder.py": "47a63fd1698da64731f8b9e77067f3ef7e0889534c4e7659bb7fc113ce97acee",
+    "dag_solver_example.py": "b1b40eb738bd86d5dc46c98535c4f00dc25a2af0a1558d541f962c234f53927e",
+    "audit_results.py": "f21522444b6d217c94d80fe4c2a0f897dada69d0a46743bdf0ca768280115045"
+  }
+}

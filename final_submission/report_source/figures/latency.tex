@@ -1,0 +1,28 @@
+% Editable vector plot. Change numerical samples in data/latency.csv.
+% No Python or raster-image regeneration is required on Overleaf.
+\begin{tikzpicture}
+\begin{axis}[
+ width=\dimexpr\linewidth-2bp\relax, height=53mm,
+ font=\normalsize,
+ tick label style={font=\normalsize},
+ label style={font=\normalsize},
+ legend style={font=\normalsize,draw=none,at={(0.5,1.13)},anchor=south,legend columns=3},
+ legend cell align=left,
+ xlabel={Input level \Linit},ylabel={Estimated latency (s)},
+ xmin=-0.2,xmax=14.2,ymin=18,ymax=86,
+ xtick={0,3,6,9,12,14},xticklabels={0,3,6,9,12,14},
+ ytick={20,40,60,80},yticklabels={20,40,60,80},
+ axis lines=left,ymajorgrids=true,grid style={gray!20},
+ every axis plot/.append style={line width=0.8pt},
+]
+\addplot[const plot,dashed,teal,forget plot] table[x=level,y=mlp_base_s,col sep=comma]{data/latency.csv};
+\addplot[const plot,teal,mark=*,mark size=1.1pt] table[x=level,y=mlp_opt_s,col sep=comma]{data/latency.csv};
+\addlegendentry{MLP}
+\addplot[const plot,dashed,orange!85!black,forget plot] table[x=level,y=attn_base_s,col sep=comma]{data/latency.csv};
+\addplot[const plot,orange!85!black,mark=square*,mark size=1.1pt] table[x=level,y=attn_opt_s,col sep=comma]{data/latency.csv};
+\addlegendentry{Attention}
+\addplot[const plot,dashed,blue!65!black,forget plot] table[x=level,y=combined_base_s,col sep=comma]{data/latency.csv};
+\addplot[const plot,blue!65!black,mark=triangle*,mark size=1.4pt] table[x=level,y=combined_opt_s,col sep=comma]{data/latency.csv};
+\addlegendentry{Connected}
+\end{axis}
+\end{tikzpicture}

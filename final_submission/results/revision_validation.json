@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "primary_tests_passed": 13,
+  "exact_optimality_certificates_verified": 45,
+  "old_files_unchanged": 339,
+  "report_pages": 4,
+  "all_pages_visually_reviewed": true,
+  "report_sha256": "81e12543207fe2e47b752e2298023754158f4ac3059da5170f2739e992cad20b",
+  "benchmark_sweep_rerun": false,
+  "detailed_diagrams": [
+    "attn_L00_placed.svg",
+    "attn_L14_placed.svg",
+    "mlp_L00_placed.svg",
+    "mlp_L14_placed.svg"
+  ]
+}

@@ -1,0 +1,30 @@
+mlp      L= 0:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.32%  0.103s
+mlp      L= 1:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.32%  0.038s
+mlp      L= 2:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.32%  0.038s
+mlp      L= 3:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.32%  0.102s
+mlp      L= 4:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.32%  0.042s
+mlp      L= 5:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.32%  0.044s
+mlp      L= 6:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.33%  0.025s
+mlp      L= 7:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.33%  0.063s
+mlp      L= 8:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.33%  0.049s
+mlp      L= 9:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.33%  0.047s
+mlp      L=10:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.33%  0.045s
+mlp      L=11:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.33%  0.050s
+mlp      L=12:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.33%  0.073s
+mlp      L=13:   26069.9524 ms  B1= 4 B2= 4 optimal  saved=7.33%  0.075s
+mlp      L=14:   21911.5924 ms  B1= 0 B2= 4 optimal  saved=22.11%  0.078s
+attn     L= 0:   45698.2664 ms  B1=10 B2= 8 optimal  saved=14.68%  0.260s
+attn     L= 1:   45698.2664 ms  B1=10 B2= 8 optimal  saved=14.68%  0.232s
+attn     L= 2:   45698.2664 ms  B1=10 B2= 8 optimal  saved=14.68%  0.351s
+attn     L= 3:   45698.2664 ms  B1=10 B2= 8 optimal  saved=14.68%  0.358s
+attn     L= 4:   45698.2664 ms  B1=10 B2= 8 optimal  saved=14.68%  0.520s
+attn     L= 5:   45698.2664 ms  B1=10 B2= 8 optimal  saved=14.68%  0.369s
+attn     L= 6:   41537.6664 ms  B1= 6 B2= 8 optimal  saved=22.44%  0.276s
+attn     L= 7:   41537.6664 ms  B1= 6 B2= 8 optimal  saved=22.44%  0.191s
+attn     L= 8:   41537.6664 ms  B1= 6 B2= 8 optimal  saved=22.44%  0.556s
+attn     L= 9:   41537.6664 ms  B1= 6 B2= 8 optimal  saved=22.44%  0.162s
+attn     L=10:   41537.6664 ms  B1= 6 B2= 8 optimal  saved=22.44%  0.220s
+attn     L=11:   41537.6664 ms  B1= 6 B2= 8 optimal  saved=22.44%  0.269s
+attn     L=12:   41537.6664 ms  B1= 6 B2= 8 optimal  saved=22.44%  0.567s
+attn     L=13:   41537.6664 ms  B1= 6 B2= 8 optimal  saved=22.44%  0.448s
+attn     L=14:   41537.6664 ms  B1= 6 B2= 8 optimal  saved=22.44%  0.194s

@@ -1,0 +1,44 @@
+% !TeX program = xelatex
+% Main document: main.tex. Overleaf compiler: XeLaTeX.
+\documentclass[12pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\PackageError{finalreport}{Select XeLaTeX}{Times New Roman fonts are supplied in fonts/.}\fi
+\usepackage[a4paper,margin=25mm,includefoot,footskip=18bp]{geometry}
+\usepackage{fontspec}
+\setmainfont{times.ttf}[Path=fonts/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf,Mapping={}]
+\usepackage{titlesec,array,booktabs,caption,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks,unicode]{hyperref}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{12bp}{12bp}}
+\makeatother
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4bp}
+\setlength{\emergencystretch}{3em}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{6bp}{4bp}
+\captionsetup{font=normalsize,labelfont=bf,labelsep=period,skip=4bp}
+\setlength{\tabcolsep}{3bp}
+\renewcommand{\arraystretch}{1.12}
+\pagestyle{plain}\urlstyle{same}
+\hypersetup{pdftitle={CS5491 Final Report: Shared-Producer MILP for Bootstrapping Placement},pdfauthor={Jinhong HUANG; Haoran CHEN; Qi ZHANG}}
+% Keep indices at 12 points as well; labels remain selectable Times New Roman text.
+\newcommand{\sub}[1]{\textsubscript{\normalsize #1}}
+\newcommand{\Linit}{L\sub{init}}
+\newcommand{\Lmax}{L\sub{max}}
+\newcommand{\code}[1]{{\normalfont\detokenize{#1}}}
+\newcommand{\eqline}[2]{\par\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}#1 & (#2)\end{tabular*}\par}
+\newcommand{\command}[1]{\par\noindent\code{#1}\par}
+\begin{document}
+\input{sections/01_problem_model}
+\clearpage
+\input{sections/02_solution_results}
+\clearpage
+\input{sections/03_analysis}
+\clearpage
+\input{sections/04_validation_conclusion}
+\clearpage
+\input{sections/05_references}
+\end{document}
